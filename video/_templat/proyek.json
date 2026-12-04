@@ -1,0 +1,15 @@
+{
+  "id": "",
+  "judul": "",
+  "format": "lebar",
+  "bahasa": ["es-419", "pt-BR", "id", "hi"],
+  "status": {
+    "naskah": "belum",
+    "adegan": "belum",
+    "pratinjau": "belum",
+    "suara": "belum",
+    "thumbnail": "belum",
+    "bahasa": "belum",
+    "render": "belum"
+  }
+}

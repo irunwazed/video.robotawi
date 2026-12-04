@@ -1,0 +1,14 @@
+{
+  "judul": "",
+  "format": "lebar",
+  "adegan": [
+    {
+      "latar": "depot",
+      "waktu": "siang",
+      "robot": [{ "id": "tawi", "di": "panggung", "mode": "kubus", "hadap": 0 }],
+      "baris": [
+        { "id": "b001", "tokoh": "tawi", "teks": "Archive Log. If any human is still out there... hello.", "ke": "kamera", "ekspresi": "senang" }
+      ]
+    }
+  ]
+}

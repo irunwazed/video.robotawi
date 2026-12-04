@@ -1,0 +1,46 @@
+{
+  "judul": "Engine test: a bolt goes missing",
+  "format": "lebar",
+  "episode": 0,
+  "adegan": [
+    {
+      "latar": "depot",
+      "waktu": "siang",
+      "bab": "The missing bolt",
+      "robot": [
+        { "id": "tawi", "di": "panggung", "mode": "kubus", "hadap": 0 },
+        { "id": "grit", "di": "bengkel" },
+        { "id": "pip", "di": [1.8, 1.4], "tersembunyi": true }
+      ],
+      "properti": [{ "id": "baut", "di": [-1.2, 1.6] }],
+      "baris": [
+        { "id": "u001", "tokoh": "tawi", "teks": "Archive Log number one. If any human is still out there... hello.", "ke": "kamera", "ekspresi": "senang", "aksi": { "jenis": "ubah-mode", "mode": "antena" } },
+        { "id": "u002", "tokoh": "tawi", "teks": "This is the Depot. We live here now.", "ke": "kamera", "aksi": { "jenis": "tunjuk", "ke": "bus-tua" } },
+        { "id": "u003", "tokoh": "pip", "teks": "", "aksi": { "jenis": "masuk", "ke": [1.8, 1.4] }, "simbol": "!" },
+        { "id": "u004", "tokoh": "pip", "teks": "Tawi! Tawi! The crow took another bolt!", "ke": "tawi", "ekspresi": "kaget", "reaksi": { "tawi": "kaget" } },
+        { "id": "u005", "tokoh": "tawi", "teks": "Again? That is the fourth bolt this week.", "ke": "pip", "ekspresi": "bingung", "simbol": "?" },
+        { "id": "u006", "tokoh": "grit", "teks": "Fifth. I count my bolts.", "ke": "tawi", "ekspresi": "marah" },
+        { "id": "u007", "tokoh": "tawi", "teks": "", "aksi": [{ "jenis": "ke-titik", "ke": "baut" }, { "jenis": "ambil", "properti": "baut" }] },
+        { "id": "u008", "tokoh": "tawi", "teks": "Found one! Grit, catch.", "ke": "grit", "ekspresi": "gembira", "aksi": { "jenis": "beri", "properti": "baut", "ke": "grit" } },
+        { "id": "u009", "tokoh": "grit", "teks": "Hmph. Thanks.", "ke": "tawi", "ekspresi": "senang", "aksi": { "jenis": "angguk" } }
+      ]
+    },
+    {
+      "latar": "jalan-kota",
+      "waktu": "senja",
+      "cuaca": "hujan",
+      "robot": [
+        { "id": "tawi", "di": "persimpangan", "mode": "roda" },
+        { "id": "sema", "di": "zebra" },
+        { "id": "pip", "di": "mobil-pohon" }
+      ],
+      "baris": [
+        { "id": "u010", "tokoh": "sema", "teks": "Rule fourteen. No rolling in the rain.", "ke": "tawi", "ekspresi": "curiga" },
+        { "id": "u011", "tokoh": "tawi", "teks": "I have wheels, Sema. Rolling is all I do.", "ke": "sema", "ekspresi": "bingung" },
+        { "id": "u012", "tokoh": "pip", "teks": "Whee!", "ekspresi": "gembira", "aksi": { "jenis": "terbang", "ke": [2.2, 1.6], "tinggi": 2.1 } },
+        { "id": "u013", "tokoh": "pip", "teks": "", "aksi": { "jenis": "getar" }, "ekspresi": "takut" },
+        { "id": "u014", "tokoh": "tawi", "teks": "Bye, humans. See you in the next log.", "ke": "kamera", "ekspresi": "senang", "aksi": { "jenis": "lambai" } }
+      ]
+    }
+  ]
+}

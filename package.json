@@ -1,0 +1,49 @@
+{
+  "name": "robotawi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Robotawi: serial animasi 3D low-poly tentang robot di Bumi setelah manusia tidak ada (Remotion + Three.js), satu gambar untuk banyak bahasa",
+  "scripts": {
+    "studio": "tsx alat/studio.ts",
+    "video-baru": "tsx alat/video-baru.ts",
+    "status": "tsx alat/status.ts",
+    "daftar": "tsx alat/daftar.ts",
+    "katalog": "tsx alat/katalog.ts",
+    "rapikan": "tsx alat/rapikan.ts",
+    "cek": "tsx alat/cek.ts",
+    "orisinal": "tsx alat/orisinal.ts",
+    "pratinjau": "tsx alat/pratinjau.ts",
+    "suara": "tsx alat/suara.ts",
+    "bahasa": "tsx alat/bahasa.ts",
+    "thumbnail": "tsx alat/thumbnail.ts",
+    "render": "tsx alat/render.ts",
+    "qa": "tsx alat/qa.ts",
+    "sfx": "tsx alat/sfx.ts",
+    "pustaka": "tsx alat/pustaka.ts",
+    "uji-gl": "tsx alat/uji-gl.ts",
+    "bersih": "tsx alat/bersih.ts",
+    "cek-kode": "tsx alat/cek-kode.ts",
+    "tipe": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "postprocessing": "6.39.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

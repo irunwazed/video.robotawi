@@ -1,0 +1,51 @@
+{
+  "_petunjuk": "SFX yang diputar otomatis (id dari pustaka/sfx/daftar.json). ekspresi = saat robot berubah ke ekspresi itu (bunyi emote robot, bukan suara manusia); aksi = saat aksi terjadi; dengung = bunyi berulang selama robot tampak (baling-baling); volume = campuran (1 = penuh); sfxSaatBicara/suasanaSaatBicara/musikSaatBicara = pengali selama ada yang bicara. Matikan per video dengan \"sfxOtomatis\": false di 2-adegan.json. SFX yang file-nya belum ada dilewati.",
+  "ekspresi": {
+    "senang": "cicit-senang",
+    "gembira": "cicit-gembira",
+    "sedih": "bip-sedih",
+    "marah": "dengung-marah",
+    "kaget": "bip-kaget",
+    "bingung": "bip-tanya",
+    "takut": "getar-takut",
+    "cinta": "bip-cinta",
+    "ngantuk": "bip-ngantuk",
+    "error": "glitch-error",
+    "curiga": "bip-curiga",
+    "lemah": "daya-turun"
+  },
+  "aksi": {
+    "modulKeluar": "servo-keluar",
+    "modulMasuk": "servo-masuk",
+    "roda": "roda-gelinding",
+    "kaki": "langkah-logam",
+    "lompat": "pegas-lompat",
+    "mendarat": "dentang-mendarat",
+    "jatuh": "jatuh-logam",
+    "padam": "daya-turun",
+    "nyala": "daya-naik",
+    "ambil": "capit",
+    "taruh": "taruh-benda",
+    "beri": "capit",
+    "pencet": "klik-tombol",
+    "angguk": "servo-pendek",
+    "geleng": "servo-pendek",
+    "getar": "getar-logam",
+    "simbol": "pop-simbol",
+    "pindahAdegan": "whoosh-lembut"
+  },
+  "dengung": {
+    "pip": "baling-baling-kecil",
+    "warden": "baling-baling-besar"
+  },
+  "volume": {
+    "suara": 1,
+    "sfx": 0.55,
+    "sfxSaatBicara": 0.55,
+    "dengung": 0.22,
+    "suasana": 0.32,
+    "suasanaSaatBicara": 0.16,
+    "musik": 0.2,
+    "musikSaatBicara": 0.075
+  }
+}

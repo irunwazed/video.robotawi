@@ -1,0 +1,8 @@
+node_modules
+# hasil generate (gambar, video, audio per bahasa) — bisa dibuat ulang
+out/
+public/
+# suara ElevenLabs mentah yang SUDAH DIBAYAR — jangan dihapus, cadangkan sendiri
+cache/
+.env
+*.log

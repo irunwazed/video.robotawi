@@ -1,0 +1,6 @@
+{
+  "catatan": "Pengaturan render lokal. tmp = folder sementara Remotion (bundle + frame), sebaiknya di drive yang lega.",
+  "tmp": "D:/remotion-tmp",
+  "concurrency": 2,
+  "gl": "angle"
+}
