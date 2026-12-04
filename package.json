@@ -4,7 +4,7 @@
   "private": true,
   "description": "Robotawi: serial animasi 3D low-poly tentang robot di Bumi setelah manusia tidak ada (Remotion + Three.js), satu gambar untuk banyak bahasa",
   "scripts": {
-    "studio": "tsx alat/studio.ts",
+    "studio": "remotion studio src/index.ts",
     "video-baru": "tsx alat/video-baru.ts",
     "status": "tsx alat/status.ts",
     "daftar": "tsx alat/daftar.ts",

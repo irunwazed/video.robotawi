@@ -1,0 +1,135 @@
+{
+  "bahasa": [
+    "es-419",
+    "pt-BR",
+    "id",
+    "hi"
+  ],
+  "baris": {
+    "u001": {
+      "en": "Archive Log number one. If any human is still out there... hello.",
+      "tokoh": "tawi",
+      "sumber": "2a59d15a80",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Catatan Arsip nomor satu. Kalau masih ada manusia di luar sana... halo.",
+      "hi": ""
+    },
+    "u002": {
+      "en": "This is the Depot. We live here now.",
+      "tokoh": "tawi",
+      "sumber": "a3ac2649f2",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Ini Depo. Sekarang kami tinggal di sini.",
+      "hi": ""
+    },
+    "u004": {
+      "en": "Tawi! Tawi! The crow took another bolt!",
+      "tokoh": "pip",
+      "sumber": "cfec4ad7a7",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Tawi! Tawi! Gagak itu mencuri baut lagi!",
+      "hi": ""
+    },
+    "u005": {
+      "en": "Again? That is the fourth bolt this week.",
+      "tokoh": "tawi",
+      "sumber": "ac1d13e0ed",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Lagi? Itu baut keempat minggu ini.",
+      "hi": ""
+    },
+    "u006": {
+      "en": "Fifth. I count my bolts.",
+      "tokoh": "grit",
+      "sumber": "1b9c7f28d4",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Kelima. Aku menghitung bautku.",
+      "hi": ""
+    },
+    "u008": {
+      "en": "Found one! Grit, catch.",
+      "tokoh": "tawi",
+      "sumber": "b4084dac83",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Ketemu satu! Grit, tangkap.",
+      "hi": ""
+    },
+    "u009": {
+      "en": "Hmph. Thanks.",
+      "tokoh": "grit",
+      "sumber": "26ad9d7976",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Hmph. Makasih.",
+      "hi": ""
+    },
+    "u010": {
+      "en": "Rule fourteen. No rolling in the rain.",
+      "tokoh": "sema",
+      "sumber": "b8f9079b01",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Aturan empat belas. Dilarang menggelinding saat hujan.",
+      "hi": ""
+    },
+    "u011": {
+      "en": "I have wheels, Sema. Rolling is all I do.",
+      "tokoh": "tawi",
+      "sumber": "14d221af0b",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Aku punya roda, Sema. Menggelinding itu satu-satunya keahlianku, tahu.",
+      "hi": ""
+    },
+    "u012": {
+      "en": "Whee!",
+      "tokoh": "pip",
+      "sumber": "14be976f55",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Wiii!",
+      "hi": ""
+    },
+    "u014": {
+      "en": "Bye, humans. See you in the next log.",
+      "tokoh": "tawi",
+      "sumber": "f2b8a847d9",
+      "es-419": "",
+      "pt-BR": "",
+      "id": "Dah, manusia. Sampai jumpa di catatan berikutnya.",
+      "hi": ""
+    }
+  },
+  "unggah": {
+    "es-419": {
+      "judul": "",
+      "deskripsi": "",
+      "tag": [],
+      "bab": []
+    },
+    "pt-BR": {
+      "judul": "",
+      "deskripsi": "",
+      "tag": [],
+      "bab": []
+    },
+    "id": {
+      "judul": "",
+      "deskripsi": "",
+      "tag": [],
+      "bab": []
+    },
+    "hi": {
+      "judul": "",
+      "deskripsi": "",
+      "tag": [],
+      "bab": []
+    }
+  }
+}

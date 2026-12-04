@@ -244,7 +244,8 @@ export type SuaraBaris = {
   /** sidik teks English sumber (khusus dubbing) */
   sidikEn?: string;
 };
-export type DataSuara = { bahasa: string; baris: Record<string, SuaraBaris> };
+/** tiruan = suara uji sintetis (alat/suara --tiruan), bukan ElevenLabs */
+export type DataSuara = { bahasa: string; baris: Record<string, SuaraBaris>; tiruan?: boolean };
 
 /** media pustaka yang tersedia di out/NNN/media (ditulis alat/_media.ts) */
 export type MediaTersedia = {

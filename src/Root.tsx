@@ -7,6 +7,8 @@ import { KartuProperti, selProperti } from "../pustaka/pratinjau/KartuProperti";
 import { RenderVideo, muatMedia, panjangVideo, type PropsVideo } from "../pustaka/panggung/RenderVideo";
 import { FPS, UKURAN, UKURAN_DRAF, type DataVideo } from "../pustaka/mesin/tipe";
 import contoh from "../pustaka/pratinjau/contoh-adegan.json";
+import { DAFTAR_VIDEO } from "../video/daftar";
+import { idKomposisi, idPratinjau } from "../pustaka/mesin/entri";
 
 const dataContoh = contoh as unknown as DataVideo;
 
@@ -62,5 +64,47 @@ export const Root: React.FC = () => (
       defaultProps={{ idVideo: "uji", data: dataContoh, kualitas: "final" } as PropsVideo}
       calculateMetadata={muatMedia}
     />
+    {/* still generik (thumbnail): data dikirim lewat props oleh alat/thumbnail.ts */}
+    {(["lebar", "short"] as const).map((f) => (
+      <Composition
+        key={f}
+        id={f === "lebar" ? "Gambar16x9" : "Gambar9x16"}
+        component={RenderVideo}
+        durationInFrames={panjangVideo(dataContoh)}
+        fps={FPS}
+        width={UKURAN[f].w}
+        height={UKURAN[f].h}
+        defaultProps={{ idVideo: "gambar", data: { ...dataContoh, format: f }, kualitas: "final", bisu: true } as PropsVideo}
+        calculateMetadata={muatMedia}
+      />
+    ))}
+    {/* semua video (video/daftar.ts): vNNN = final, pNNN = pratinjau kecil (draf, efek mati) */}
+    {DAFTAR_VIDEO.map((v) => {
+      const besar = UKURAN[v.data.format] ?? UKURAN.lebar, kecil = UKURAN_DRAF[v.data.format] ?? UKURAN_DRAF.lebar;
+      return (
+        <React.Fragment key={v.id}>
+          <Composition
+            id={idKomposisi(v.id)}
+            component={RenderVideo}
+            durationInFrames={panjangVideo(v.data)}
+            fps={FPS}
+            width={besar.w}
+            height={besar.h}
+            defaultProps={{ idVideo: v.id, data: v.data, kualitas: "final" } as PropsVideo}
+            calculateMetadata={muatMedia}
+          />
+          <Composition
+            id={idPratinjau(v.id)}
+            component={RenderVideo}
+            durationInFrames={panjangVideo(v.data)}
+            fps={FPS}
+            width={kecil.w}
+            height={kecil.h}
+            defaultProps={{ idVideo: v.id, data: v.data, kualitas: "draf" } as PropsVideo}
+            calculateMetadata={muatMedia}
+          />
+        </React.Fragment>
+      );
+    })}
   </>
 );

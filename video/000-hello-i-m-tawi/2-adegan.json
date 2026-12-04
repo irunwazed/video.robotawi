@@ -1,0 +1,1984 @@
+{
+  "judul": "Hello, I'm Tawi",
+  "format": "lebar",
+  "episode": 1,
+  "petunjuk": [
+    "P01"
+  ],
+  "adegan": [
+    {
+      "latar": "arsip",
+      "waktu": "senja",
+      "cuaca": "cerah",
+      "bab": "Archive Log #1",
+      "buka": 0,
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "tengah",
+          "mode": "roda+tangan",
+          "hadap": 0
+        },
+        {
+          "id": "pip",
+          "di": [
+            -0.2,
+            2.1
+          ],
+          "hadap": 0,
+          "ekspresi": "gembira"
+        }
+      ],
+      "properti": [
+        {
+          "id": "sel-baterai",
+          "di": "meja-baca",
+          "y": 0.78,
+          "nyala": true
+        }
+      ],
+      "baris": [
+        {
+          "id": "b001",
+          "tokoh": "pip",
+          "teks": "Is it on? Am I on? Hello, humans!",
+          "ekspresi": "gembira",
+          "kamera": {
+            "preset": "close",
+            "on": "pip"
+          }
+        },
+        {
+          "id": "b002",
+          "tokoh": "tawi",
+          "teks": "Pip. Too close. They can see your screws.",
+          "ekspresi": "kaget",
+          "ke": "pip",
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": [
+                0.1,
+                1.6
+              ]
+            },
+            {
+              "jenis": "ke-titik",
+              "oleh": "pip",
+              "ke": [
+                -0.9,
+                0.9
+              ],
+              "mulai": 0.5
+            }
+          ]
+        },
+        {
+          "id": "b003",
+          "tokoh": "pip",
+          "teks": "Hi, screws!",
+          "ekspresi": "gembira",
+          "ke": "kamera",
+          "aksi": {
+            "jenis": "lambai"
+          }
+        },
+        {
+          "id": "b004",
+          "tokoh": "tawi",
+          "teks": "Sorry. Let's start again.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "aksi": {
+            "jenis": "ubah-mode",
+            "mode": "roda+tangan+antena"
+          }
+        },
+        {
+          "id": "b005",
+          "tokoh": "tawi",
+          "teks": "Archive Log number one. If any human is still out there... hello.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "nada": "[warm]"
+        },
+        {
+          "id": "b006",
+          "tokoh": "tawi",
+          "teks": "My name is Tawi. I keep the Archive.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b007",
+          "tokoh": "tawi",
+          "teks": "One day, all of you went quiet. So we kept the lights on.",
+          "ekspresi": "netral",
+          "ke": "kamera"
+        },
+        {
+          "id": "b008",
+          "tokoh": "tawi",
+          "teks": "Tonight, I want you to meet everyone.",
+          "ekspresi": "gembira",
+          "ke": "kamera"
+        },
+        {
+          "id": "b009",
+          "tokoh": "pip",
+          "teks": "Me first! Watch this!",
+          "ekspresi": "gembira",
+          "simbol": "!",
+          "aksi": {
+            "jenis": "lompat",
+            "tinggi": 2.2
+          }
+        },
+        {
+          "id": "b010",
+          "tokoh": "pip",
+          "teks": "",
+          "ekspresi": "kaget",
+          "getar": 1.2,
+          "sfx": [
+            "jatuh-logam"
+          ],
+          "durasi": 2.2,
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": "rak-a"
+            },
+            {
+              "jenis": "getar",
+              "mulai": 1.2
+            }
+          ]
+        },
+        {
+          "id": "b011",
+          "tokoh": "tawi",
+          "teks": "This is the Archive. Everything you left behind, I keep here.",
+          "ekspresi": "senang",
+          "kamera": {
+            "preset": "follow",
+            "on": "tawi"
+          },
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": "papan-petunjuk",
+            "lewat": [
+              [
+                -3.4,
+                1.4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "b012",
+          "tokoh": "pip",
+          "teks": "Mostly socks!",
+          "ekspresi": "gembira",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -4.2,
+              -1.6
+            ]
+          }
+        },
+        {
+          "id": "b013",
+          "tokoh": "tawi",
+          "teks": "Important socks. Every one of them is a clue.",
+          "ekspresi": "fokus",
+          "ke": "pip"
+        },
+        {
+          "id": "b014",
+          "tokoh": "tawi",
+          "teks": "Don't worry. This battery lasts until sunset.",
+          "ekspresi": "netral",
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": "tengah",
+              "lewat": [
+                [
+                  -3.4,
+                  1.4
+                ]
+              ]
+            },
+            {
+              "jenis": "toleh",
+              "ke": "sel-baterai",
+              "mulai": 2
+            },
+            {
+              "jenis": "padam",
+              "properti": "sel-baterai",
+              "mulai": 2.4,
+              "durasi": 0.2
+            },
+            {
+              "jenis": "nyala",
+              "properti": "sel-baterai",
+              "mulai": 2.8,
+              "durasi": 0.2
+            }
+          ]
+        },
+        {
+          "id": "b015",
+          "tokoh": "tawi",
+          "teks": "Plenty of time.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        }
+      ]
+    },
+    {
+      "latar": "arsip",
+      "waktu": "senja",
+      "cuaca": "cerah",
+      "bab": "Grit's Battery",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "tengah",
+          "mode": "roda+tangan+antena",
+          "hadap": 0
+        },
+        {
+          "id": "pip",
+          "di": [
+            -1.2,
+            1.4
+          ],
+          "hadap": 0
+        },
+        {
+          "id": "grit",
+          "di": "pintu",
+          "tersembunyi": true
+        },
+        {
+          "id": "kraa",
+          "di": [
+            4,
+            0.8
+          ],
+          "tersembunyi": true
+        }
+      ],
+      "properti": [
+        {
+          "id": "sel-baterai",
+          "di": "meja-baca",
+          "y": 0.78,
+          "nyala": true
+        },
+        {
+          "id": "baut",
+          "di": [
+            0.5,
+            0.1
+          ],
+          "y": 0.78
+        }
+      ],
+      "baris": [
+        {
+          "id": "b016",
+          "tokoh": "grit",
+          "teks": "Tawi. Where is my battery?",
+          "ekspresi": "marah",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "masuk",
+            "dari": "luar-pintu",
+            "ke": [
+              3.2,
+              0.9
+            ]
+          }
+        },
+        {
+          "id": "b017",
+          "tokoh": "tawi",
+          "teks": "Humans, this is Grit. Grit fixes everything.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b018",
+          "tokoh": "grit",
+          "teks": "Grit fixes everything with a battery. That battery.",
+          "ekspresi": "marah",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "tunjuk",
+            "ke": "sel-baterai"
+          }
+        },
+        {
+          "id": "b019",
+          "tokoh": "tawi",
+          "teks": "I borrowed it. For the broadcast. Say hello.",
+          "ekspresi": "senang",
+          "ke": "grit"
+        },
+        {
+          "id": "b020",
+          "tokoh": "grit",
+          "teks": "...Hello. Don't touch my bolts.",
+          "ekspresi": "curiga",
+          "ke": "kamera"
+        },
+        {
+          "id": "b021",
+          "tokoh": "pip",
+          "teks": "He counts them! Every night!",
+          "ekspresi": "gembira",
+          "ke": "kamera",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              2.4,
+              1.2
+            ]
+          }
+        },
+        {
+          "id": "b022",
+          "tokoh": "grit",
+          "teks": "Forty-two. Every night.",
+          "ekspresi": "netral"
+        },
+        {
+          "id": "b023",
+          "tokoh": "kraa",
+          "teks": "Kraa!",
+          "sfx": [
+            "pegas-lompat"
+          ],
+          "aksi": [
+            {
+              "jenis": "masuk",
+              "dari": "luar-pintu",
+              "ke": [
+                0.9,
+                0.3
+              ]
+            },
+            {
+              "jenis": "ambil",
+              "properti": "baut",
+              "mulai": 0.9
+            },
+            {
+              "jenis": "ke-titik",
+              "ke": "tangga",
+              "mulai": 1.5
+            }
+          ]
+        },
+        {
+          "id": "b024",
+          "tokoh": "grit",
+          "teks": "Forty-one.",
+          "ekspresi": "marah",
+          "ke": "kraa"
+        },
+        {
+          "id": "b025",
+          "tokoh": "kraa",
+          "teks": "Kraa! Forty-one!",
+          "simbol": "nada"
+        },
+        {
+          "id": "b026",
+          "tokoh": "tawi",
+          "teks": "That's Kraa. Kraa is not part of the show.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b027",
+          "tokoh": "kraa",
+          "teks": "Part of the show! Kraa!",
+          "simbol": "nada"
+        },
+        {
+          "id": "b028",
+          "tokoh": "grit",
+          "teks": "I want my battery back before sunset.",
+          "ekspresi": "marah",
+          "ke": "tawi"
+        },
+        {
+          "id": "b029",
+          "tokoh": "tawi",
+          "teks": "Why before sunset?",
+          "ekspresi": "bingung",
+          "simbol": "?",
+          "ke": "grit"
+        },
+        {
+          "id": "b030",
+          "tokoh": "grit",
+          "teks": "Because after sunset there's no sun. No sun, no charging. Simple.",
+          "ekspresi": "netral",
+          "ke": "tawi"
+        },
+        {
+          "id": "b031",
+          "tokoh": "tawi",
+          "teks": "City rule, humans. When the sun is up, we charge. When it's down, we save.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b032",
+          "tokoh": "tawi",
+          "teks": "Deal. Before sunset.",
+          "ekspresi": "senang",
+          "simbol": "centang",
+          "ke": "grit"
+        },
+        {
+          "id": "b033",
+          "tokoh": "tawi",
+          "teks": "Pip, where is Sema?",
+          "ekspresi": "fokus",
+          "ke": "pip"
+        },
+        {
+          "id": "b034",
+          "tokoh": "pip",
+          "teks": "The corner! Same corner! Always the corner!",
+          "ekspresi": "gembira",
+          "ke": "tawi"
+        },
+        {
+          "id": "b035",
+          "tokoh": "tawi",
+          "teks": "Then the show goes to Sema.",
+          "ekspresi": "gembira",
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": [
+                0.4,
+                0.6
+              ]
+            },
+            {
+              "jenis": "ambil",
+              "properti": "sel-baterai"
+            },
+            {
+              "jenis": "keluar",
+              "ke": "luar-pintu"
+            }
+          ]
+        },
+        {
+          "id": "b036",
+          "tokoh": "grit",
+          "teks": "The show is taking my battery for a walk.",
+          "ekspresi": "marah",
+          "aksi": {
+            "jenis": "keluar",
+            "ke": "luar-pintu",
+            "mulai": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "latar": "jalan-kota",
+      "waktu": "senja",
+      "cuaca": "cerah",
+      "bab": "Sema's Corner",
+      "robot": [
+        {
+          "id": "sema",
+          "di": "persimpangan",
+          "hadap": 0
+        },
+        {
+          "id": "tawi",
+          "di": "luar-kiri",
+          "mode": "roda+tangan+antena",
+          "hadap": 90,
+          "pegang": "sel-baterai",
+          "tersembunyi": true
+        },
+        {
+          "id": "pip",
+          "di": "luar-kiri",
+          "tersembunyi": true
+        },
+        {
+          "id": "grit",
+          "di": "luar-kiri",
+          "tersembunyi": true
+        },
+        {
+          "id": "warden",
+          "di": "luar-kanan",
+          "tersembunyi": true
+        }
+      ],
+      "properti": [
+        {
+          "id": "sel-baterai",
+          "di": "luar-kiri",
+          "nyala": true
+        }
+      ],
+      "baris": [
+        {
+          "id": "b037",
+          "tokoh": "tawi",
+          "teks": "This was a street. Now it's a garden with cars in it.",
+          "ekspresi": "senang",
+          "narasi": true,
+          "lihat": "persimpangan",
+          "kamera": {
+            "preset": "drone",
+            "on": "persimpangan"
+          },
+          "aksi": [
+            {
+              "jenis": "masuk",
+              "dari": "luar-kiri",
+              "ke": [
+                -2.2,
+                1.4
+              ]
+            },
+            {
+              "jenis": "masuk",
+              "oleh": "grit",
+              "dari": "luar-kiri",
+              "ke": [
+                -3.9,
+                2.1
+              ],
+              "mulai": 1.2
+            },
+            {
+              "jenis": "masuk",
+              "oleh": "pip",
+              "dari": "luar-kiri",
+              "ke": [
+                -1.0,
+                2.2
+              ],
+              "mulai": 0.6
+            }
+          ]
+        },
+        {
+          "id": "b038",
+          "tokoh": "pip",
+          "teks": "That car has a tree.",
+          "ekspresi": "bingung",
+          "ke": "tawi"
+        },
+        {
+          "id": "b039",
+          "tokoh": "grit",
+          "teks": "No. The tree has a car.",
+          "ekspresi": "netral",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -0.8,
+              2.3
+            ]
+          }
+        },
+        {
+          "id": "b040",
+          "tokoh": "pip",
+          "teks": "Did you know? The bakery has birds now. Like, forty birds. They don't sell bread.",
+          "ekspresi": "gembira",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -2.8,
+              1.9
+            ]
+          }
+        },
+        {
+          "id": "b041",
+          "tokoh": "tawi",
+          "teks": "Pip delivers messages. And news. Mostly news.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b042",
+          "tokoh": "sema",
+          "teks": "Stop.",
+          "ekspresi": "fokus",
+          "kamera": {
+            "preset": "lowHero",
+            "on": "sema"
+          }
+        },
+        {
+          "id": "b043",
+          "tokoh": "sema",
+          "teks": "Wait.",
+          "ekspresi": "fokus"
+        },
+        {
+          "id": "b044",
+          "tokoh": "sema",
+          "teks": "Go. Thank you. Drive safely.",
+          "ekspresi": "senang",
+          "aksi": {
+            "jenis": "lambai"
+          }
+        },
+        {
+          "id": "b045",
+          "tokoh": "pip",
+          "teks": "Who is she talking to?",
+          "ekspresi": "bingung",
+          "simbol": "?",
+          "ke": "tawi"
+        },
+        {
+          "id": "b046",
+          "tokoh": "tawi",
+          "teks": "Humans, this is Sema. Sema directs traffic.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -2.0,
+              0.9
+            ]
+          }
+        },
+        {
+          "id": "b047",
+          "tokoh": "pip",
+          "teks": "There is no traffic.",
+          "ekspresi": "bingung"
+        },
+        {
+          "id": "b048",
+          "tokoh": "sema",
+          "teks": "Rule one. There is always traffic. Today it is late.",
+          "ekspresi": "marah",
+          "ke": "pip"
+        },
+        {
+          "id": "b049",
+          "tokoh": "tawi",
+          "teks": "Sema, the humans are watching. Say hello.",
+          "ekspresi": "senang",
+          "ke": "sema"
+        },
+        {
+          "id": "b050",
+          "tokoh": "sema",
+          "teks": "Humans? Here? Now?",
+          "ekspresi": "kaget",
+          "simbol": "!",
+          "ke": "kamera"
+        },
+        {
+          "id": "b051",
+          "tokoh": "sema",
+          "teks": "Rule six. Humans cross on green.",
+          "ekspresi": "fokus",
+          "ke": "kamera"
+        },
+        {
+          "id": "b052",
+          "tokoh": "sema",
+          "teks": "Go ahead. Take your time. I can wait.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "nada": "[softly]"
+        },
+        {
+          "id": "b053",
+          "tokoh": "pip",
+          "teks": "Wheee!",
+          "ekspresi": "gembira",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              2.6,
+              0.6
+            ],
+            "tinggi": 2
+          }
+        },
+        {
+          "id": "b054",
+          "tokoh": "sema",
+          "teks": "Rule eleven. No flying over the crossing.",
+          "ekspresi": "marah",
+          "ke": "pip"
+        },
+        {
+          "id": "b055",
+          "tokoh": "pip",
+          "teks": "Rule eleven is my favorite!",
+          "ekspresi": "gembira",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -1.4,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "b056",
+          "tokoh": "warden",
+          "teks": "VIOLATION. Broadcasting without a permit.",
+          "ekspresi": "marah",
+          "nada": "[loudly]",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "masuk",
+            "dari": "luar-kanan",
+            "ke": [
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "id": "b057",
+          "tokoh": "pip",
+          "teks": "Oh no. Warden.",
+          "ekspresi": "takut",
+          "simbol": "tetes",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -2.4,
+              2.3
+            ]
+          }
+        },
+        {
+          "id": "b058",
+          "tokoh": "tawi",
+          "teks": "Warden, this is for the humans.",
+          "ekspresi": "senang",
+          "ke": "warden"
+        },
+        {
+          "id": "b059",
+          "tokoh": "warden",
+          "teks": "Speaking to humans requires form 12-C. In triplicate.",
+          "ekspresi": "curiga",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -0.2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "b060",
+          "tokoh": "pip",
+          "teks": "What's triplicate?",
+          "ekspresi": "bingung",
+          "ke": "warden"
+        },
+        {
+          "id": "b061",
+          "tokoh": "warden",
+          "teks": "Three of them.",
+          "ekspresi": "fokus",
+          "ke": "pip"
+        },
+        {
+          "id": "b062",
+          "tokoh": "grit",
+          "teks": "There aren't three humans. There aren't any.",
+          "ekspresi": "marah",
+          "ke": "warden",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -0.9,
+              2.3
+            ]
+          }
+        },
+        {
+          "id": "b063",
+          "tokoh": "sema",
+          "teks": "",
+          "ekspresi": "sedih",
+          "durasi": 2.5,
+          "reaksi": {
+            "tawi": "sedih",
+            "pip": "sedih"
+          }
+        },
+        {
+          "id": "b064",
+          "tokoh": "tawi",
+          "teks": "Not here. Not yet.",
+          "ekspresi": "netral",
+          "ke": "kamera",
+          "nada": "[quietly]"
+        },
+        {
+          "id": "b065",
+          "tokoh": "warden",
+          "teks": "...Permit granted. Temporarily.",
+          "ekspresi": "netral",
+          "ke": "tawi"
+        },
+        {
+          "id": "b066",
+          "tokoh": "warden",
+          "teks": "Very temporarily!",
+          "ekspresi": "marah",
+          "aksi": {
+            "jenis": "keluar",
+            "ke": "luar-kanan"
+          }
+        },
+        {
+          "id": "b067",
+          "tokoh": "grit",
+          "teks": "Your battery is blinking.",
+          "ekspresi": "curiga",
+          "ke": "tawi",
+          "aksi": [
+            {
+              "jenis": "tunjuk",
+              "ke": "sel-baterai"
+            },
+            {
+              "jenis": "padam",
+              "oleh": "tawi",
+              "properti": "sel-baterai",
+              "mulai": 0.3,
+              "durasi": 0.2
+            },
+            {
+              "jenis": "nyala",
+              "oleh": "tawi",
+              "properti": "sel-baterai",
+              "mulai": 0.9,
+              "durasi": 0.2
+            }
+          ]
+        },
+        {
+          "id": "b068",
+          "tokoh": "tawi",
+          "teks": "It's fine. Next stop, the Depot. Bow is cooking.",
+          "ekspresi": "senang",
+          "ke": "grit"
+        },
+        {
+          "id": "b069",
+          "tokoh": "grit",
+          "teks": "Bow can't cook.",
+          "ekspresi": "netral",
+          "ke": "tawi"
+        },
+        {
+          "id": "b070",
+          "tokoh": "pip",
+          "teks": "Bow pretends to cook! It's the best!",
+          "ekspresi": "gembira",
+          "ke": "grit"
+        }
+      ]
+    },
+    {
+      "latar": "depot",
+      "waktu": "senja",
+      "cuaca": "cerah",
+      "bab": "Dinner at the Depot",
+      "transisi": "pudar",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "panggung",
+          "mode": "roda+tangan+antena",
+          "hadap": 0,
+          "pegang": "sel-baterai"
+        },
+        {
+          "id": "pip",
+          "di": [
+            1.2,
+            1.4
+          ],
+          "hadap": 0
+        },
+        {
+          "id": "grit",
+          "di": "bengkel",
+          "hadap": 90
+        },
+        {
+          "id": "bow",
+          "di": "bangku",
+          "hadap": 0
+        },
+        {
+          "id": "sprout",
+          "di": "kebun",
+          "hadap": -90,
+          "pegang": "penyiram"
+        }
+      ],
+      "properti": [
+        {
+          "id": "sel-baterai",
+          "di": "panggung",
+          "nyala": true
+        },
+        {
+          "id": "cangkir-1",
+          "jenis": "cangkir",
+          "di": [
+            -2,
+            -2.15
+          ],
+          "y": 0.45
+        },
+        {
+          "id": "cangkir-2",
+          "jenis": "cangkir",
+          "di": [
+            -1.7,
+            -2.15
+          ],
+          "y": 0.45
+        },
+        {
+          "id": "cangkir-3",
+          "jenis": "cangkir",
+          "di": [
+            -1.4,
+            -2.15
+          ],
+          "y": 0.45
+        },
+        {
+          "id": "cangkir-4",
+          "jenis": "cangkir",
+          "di": [
+            -1.1,
+            -2.15
+          ],
+          "y": 0.45
+        },
+        {
+          "id": "penyiram",
+          "di": "kebun"
+        },
+        {
+          "id": "kunci-inggris",
+          "di": "bengkel",
+          "y": 0.8
+        }
+      ],
+      "baris": [
+        {
+          "id": "b071",
+          "tokoh": "bow",
+          "teks": "Good evening, honoured guests! Table for... everyone?",
+          "ekspresi": "gembira",
+          "simbol": "bintang",
+          "nada": "[delighted]",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -0.8,
+              -0.6
+            ]
+          }
+        },
+        {
+          "id": "b072",
+          "tokoh": "tawi",
+          "teks": "Humans, this is Bow. Bow worked at a hotel.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b073",
+          "tokoh": "bow",
+          "teks": "Still do, sir. The hotel simply stepped out.",
+          "ekspresi": "netral",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "angguk"
+          }
+        },
+        {
+          "id": "b074",
+          "tokoh": "tawi",
+          "teks": "Bow, the humans are watching. Right now.",
+          "ekspresi": "senang",
+          "ke": "bow"
+        },
+        {
+          "id": "b075",
+          "tokoh": "bow",
+          "teks": "Humans? Oh. Oh my. I have prepared nothing.",
+          "ekspresi": "cinta",
+          "simbol": "hati",
+          "ke": "kamera",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "id": "b076",
+          "tokoh": "bow",
+          "teks": "No. I have prepared everything. Tea?",
+          "ekspresi": "gembira",
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": "bangku"
+            },
+            {
+              "jenis": "ambil",
+              "properti": "cangkir-3",
+              "mulai": 1.5
+            }
+          ]
+        },
+        {
+          "id": "b077",
+          "tokoh": "bow",
+          "teks": "For the young gentleman.",
+          "ekspresi": "senang",
+          "ke": "pip",
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": [
+                0.4,
+                0.4
+              ]
+            },
+            {
+              "jenis": "beri",
+              "ke": "pip",
+              "mulai": 1.6
+            }
+          ]
+        },
+        {
+          "id": "b078",
+          "tokoh": "pip",
+          "teks": "I'm a drone.",
+          "ekspresi": "bingung",
+          "ke": "bow"
+        },
+        {
+          "id": "b079",
+          "tokoh": "bow",
+          "teks": "And a lovely one, sir.",
+          "ekspresi": "senang",
+          "ke": "pip"
+        },
+        {
+          "id": "b080",
+          "tokoh": "bow",
+          "teks": "Tawi. How do humans take their tea?",
+          "ekspresi": "fokus",
+          "ke": "tawi",
+          "nada": "[whispers]",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -0.4,
+              0.8
+            ]
+          }
+        },
+        {
+          "id": "b081",
+          "tokoh": "tawi",
+          "teks": "In a cup?",
+          "ekspresi": "fokus",
+          "ke": "bow"
+        },
+        {
+          "id": "b082",
+          "tokoh": "bow",
+          "teks": "Revolutionary.",
+          "ekspresi": "kaget",
+          "simbol": "bintang",
+          "ke": "tawi"
+        },
+        {
+          "id": "b083",
+          "tokoh": "bow",
+          "teks": "I set the table every evening at eight. Just in case.",
+          "ekspresi": "netral",
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": "bangku"
+            },
+            {
+              "jenis": "ambil",
+              "properti": "cangkir-4",
+              "mulai": 1.2
+            },
+            {
+              "jenis": "taruh",
+              "properti": "cangkir-4",
+              "ke": "bangku",
+              "mulai": 2.4
+            }
+          ]
+        },
+        {
+          "id": "b084",
+          "tokoh": "pip",
+          "teks": "Nobody ever comes.",
+          "ekspresi": "netral",
+          "ke": "bow"
+        },
+        {
+          "id": "b085",
+          "tokoh": "bow",
+          "teks": "Someone came tonight.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "nada": "[softly]"
+        },
+        {
+          "id": "b086",
+          "tokoh": "tawi",
+          "teks": "",
+          "ekspresi": "cinta",
+          "simbol": "hati",
+          "durasi": 2.5
+        },
+        {
+          "id": "b087",
+          "tokoh": "tawi",
+          "teks": "Sprout! Anything for the humans?",
+          "ekspresi": "senang",
+          "ke": "sprout",
+          "aksi": {
+            "jenis": "toleh",
+            "ke": "sprout"
+          }
+        },
+        {
+          "id": "b088",
+          "tokoh": "sprout",
+          "teks": "Let me think about it.",
+          "ekspresi": "netral",
+          "aksi": {
+            "jenis": "toleh",
+            "ke": "tawi",
+            "durasi": 2
+          }
+        },
+        {
+          "id": "b089",
+          "tokoh": "grit",
+          "teks": "That's Sprout. Answers take a while.",
+          "ekspresi": "netral",
+          "ke": "kamera"
+        },
+        {
+          "id": "b090",
+          "tokoh": "tawi",
+          "teks": "And this is Grit's workshop. Grit keeps the solar roof alive.",
+          "ekspresi": "senang",
+          "kamera": {
+            "preset": "follow",
+            "on": "tawi"
+          },
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              3.6,
+              -0.4
+            ]
+          }
+        },
+        {
+          "id": "b091",
+          "tokoh": "grit",
+          "teks": "Everything on this bench has a name.",
+          "ekspresi": "netral",
+          "aksi": {
+            "jenis": "ambil",
+            "properti": "kunci-inggris"
+          }
+        },
+        {
+          "id": "b092",
+          "tokoh": "pip",
+          "teks": "What's the wrench called?",
+          "ekspresi": "gembira",
+          "simbol": "?",
+          "ke": "grit",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              3,
+              0.6
+            ]
+          }
+        },
+        {
+          "id": "b093",
+          "tokoh": "grit",
+          "teks": "Wrench.",
+          "ekspresi": "netral",
+          "ke": "pip"
+        },
+        {
+          "id": "b094",
+          "tokoh": "grit",
+          "teks": "The sun is going down. Battery.",
+          "ekspresi": "marah",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "tunjuk",
+            "ke": "tawi"
+          }
+        },
+        {
+          "id": "b095",
+          "tokoh": "tawi",
+          "teks": "One more minute. I haven't finished the ending.",
+          "ekspresi": "fokus",
+          "simbol": "tetes",
+          "ke": "grit"
+        },
+        {
+          "id": "b096",
+          "tokoh": "tawi",
+          "teks": "So. This is our home. We charge here every day, under the solar roof.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": "panggung"
+          }
+        },
+        {
+          "id": "b097",
+          "tokoh": "tawi",
+          "teks": "Grit keeps the panels clean, Sprout grows the plants, Pip delivers messages...",
+          "ekspresi": "gembira",
+          "ke": "kamera",
+          "aksi": [
+            {
+              "jenis": "padam",
+              "oleh": "tawi",
+              "properti": "sel-baterai",
+              "mulai": 2.5,
+              "durasi": 0.2
+            },
+            {
+              "jenis": "nyala",
+              "oleh": "tawi",
+              "properti": "sel-baterai",
+              "mulai": 3,
+              "durasi": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "latar": "depot",
+      "waktu": "malam",
+      "cuaca": "cerah",
+      "bab": "Lights Out",
+      "transisi": "gelap",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "panggung",
+          "mode": "roda+tangan+antena",
+          "hadap": 0,
+          "pegang": "sel-baterai"
+        },
+        {
+          "id": "pip",
+          "di": [
+            1.2,
+            1.2
+          ],
+          "hadap": 0
+        },
+        {
+          "id": "grit",
+          "di": [
+            2.4,
+            0.4
+          ],
+          "hadap": -90
+        },
+        {
+          "id": "sprout",
+          "di": "kebun",
+          "hadap": -90
+        }
+      ],
+      "properti": [
+        {
+          "id": "sel-baterai",
+          "di": "panggung",
+          "nyala": true
+        }
+      ],
+      "baris": [
+        {
+          "id": "b098",
+          "tokoh": "tawi",
+          "teks": "...and I talk too long.",
+          "ekspresi": "lemah",
+          "simbol": "baterai",
+          "sfx": [
+            "daya-turun"
+          ],
+          "aksi": [
+            {
+              "jenis": "padam",
+              "properti": "sel-baterai",
+              "durasi": 0.3
+            },
+            {
+              "jenis": "ubah-mode",
+              "mode": "roda+tangan",
+              "mulai": 0.4
+            }
+          ]
+        },
+        {
+          "id": "b099",
+          "tokoh": "pip",
+          "teks": "It's dark! Why is it dark? Is it the Quiet again?",
+          "ekspresi": "takut",
+          "simbol": "!?",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              -0.8,
+              1.6
+            ],
+            "tinggi": 2.2
+          }
+        },
+        {
+          "id": "b100",
+          "tokoh": "grit",
+          "teks": "It's called night, Pip. It happens every day.",
+          "ekspresi": "netral",
+          "ke": "pip"
+        },
+        {
+          "id": "b101",
+          "tokoh": "pip",
+          "teks": "I don't like it every day!",
+          "ekspresi": "takut",
+          "ke": "grit"
+        },
+        {
+          "id": "b102",
+          "tokoh": "grit",
+          "teks": "Before sunset, you said.",
+          "ekspresi": "marah",
+          "ke": "tawi"
+        },
+        {
+          "id": "b103",
+          "tokoh": "tawi",
+          "teks": "Can you fix it?",
+          "ekspresi": "fokus",
+          "ke": "grit",
+          "aksi": [
+            {
+              "jenis": "pencet",
+              "properti": "sel-baterai",
+              "mulai": 0.5
+            }
+          ]
+        },
+        {
+          "id": "b104",
+          "tokoh": "grit",
+          "teks": "Empty. Nothing to charge it with until morning.",
+          "ekspresi": "netral",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "tunjuk",
+            "ke": "sel-baterai"
+          }
+        },
+        {
+          "id": "b105",
+          "tokoh": "pip",
+          "teks": "So we just... wait?",
+          "ekspresi": "sedih",
+          "ke": "grit"
+        },
+        {
+          "id": "b106",
+          "tokoh": "tawi",
+          "teks": "What if a human is watching right now? And the screen goes black?",
+          "ekspresi": "sedih",
+          "ke": "kamera",
+          "nada": "[quietly]"
+        },
+        {
+          "id": "b107",
+          "tokoh": "tawi",
+          "teks": "Sorry, humans. The show... might end here.",
+          "ekspresi": "sedih",
+          "ke": "kamera"
+        },
+        {
+          "id": "b108",
+          "tokoh": "tawi",
+          "teks": "The night you went quiet, it got dark like this. But everywhere.",
+          "ekspresi": "sedih",
+          "narasi": true,
+          "lihat": "tawi",
+          "nada": "[quietly]"
+        }
+      ]
+    },
+    {
+      "latar": "jalan-kota",
+      "waktu": "malam",
+      "cuaca": "cerah",
+      "transisi": "pudar",
+      "robot": [
+        {
+          "id": "sema",
+          "di": "persimpangan",
+          "hadap": 0,
+          "ekspresi": "sedih"
+        }
+      ],
+      "baris": [
+        {
+          "id": "b109",
+          "tokoh": "tawi",
+          "teks": "Power plants need people. Someone to watch them and keep them fed.",
+          "ekspresi": "netral",
+          "narasi": true,
+          "lihat": "persimpangan",
+          "kamera": "estab"
+        },
+        {
+          "id": "b110",
+          "tokoh": "tawi",
+          "teks": "Without you, they shut down one after another. In a few hours, every light in the city was gone.",
+          "ekspresi": "netral",
+          "narasi": true,
+          "lihat": "sema",
+          "aksi": {
+            "jenis": "padam",
+            "oleh": "sema",
+            "mulai": 3.5
+          }
+        },
+        {
+          "id": "b111",
+          "tokoh": "tawi",
+          "teks": "Machines that lived on plugs went to sleep. Most never woke up.",
+          "ekspresi": "sedih",
+          "narasi": true,
+          "lihat": "sema"
+        },
+        {
+          "id": "b112",
+          "tokoh": "tawi",
+          "teks": "Only the ones who ate sunlight kept going.",
+          "ekspresi": "senang",
+          "narasi": true,
+          "lihat": "sema",
+          "aksi": {
+            "jenis": "nyala",
+            "oleh": "sema",
+            "mulai": 0.8
+          }
+        },
+        {
+          "id": "b113",
+          "tokoh": "tawi",
+          "teks": "That's us.",
+          "ekspresi": "senang",
+          "narasi": true,
+          "lihat": "sema"
+        }
+      ]
+    },
+    {
+      "latar": "depot",
+      "waktu": "malam",
+      "cuaca": "cerah",
+      "bab": "The Only Lights",
+      "transisi": "pudar",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "panggung",
+          "mode": "roda+tangan",
+          "hadap": 0,
+          "daya": 0.2
+        },
+        {
+          "id": "pip",
+          "di": [
+            1.2,
+            1.2
+          ],
+          "hadap": 0
+        },
+        {
+          "id": "grit",
+          "di": [
+            2.4,
+            0.4
+          ],
+          "hadap": -90
+        },
+        {
+          "id": "sprout",
+          "di": "kebun",
+          "hadap": -90
+        },
+        {
+          "id": "sema",
+          "di": "luar-kanan",
+          "tersembunyi": true
+        },
+        {
+          "id": "bow",
+          "di": "luar-kiri",
+          "tersembunyi": true,
+          "pegang": "lentera"
+        },
+        {
+          "id": "warden",
+          "di": "luar-kanan",
+          "tersembunyi": true
+        }
+      ],
+      "properti": [
+        {
+          "id": "lentera",
+          "di": "luar-kiri",
+          "nyala": true
+        }
+      ],
+      "baris": [
+        {
+          "id": "b114",
+          "tokoh": "pip",
+          "teks": "Can we finish the show tomorrow?",
+          "ekspresi": "sedih",
+          "ke": "tawi",
+          "aksi": {
+            "jenis": "ke-titik",
+            "ke": [
+              0.8,
+              1
+            ]
+          }
+        },
+        {
+          "id": "b115",
+          "tokoh": "tawi",
+          "teks": "Archive Log number one. Ends in the dark.",
+          "ekspresi": "sedih",
+          "ke": "pip"
+        },
+        {
+          "id": "b116",
+          "tokoh": "sema",
+          "teks": "Rule nine. Never leave a crossing dark.",
+          "ekspresi": "fokus",
+          "aksi": {
+            "jenis": "masuk",
+            "dari": "luar-kanan",
+            "ke": [
+              1.8,
+              1.4
+            ]
+          }
+        },
+        {
+          "id": "b117",
+          "tokoh": "pip",
+          "teks": "Sema! You're glowing!",
+          "ekspresi": "kaget",
+          "simbol": "!",
+          "ke": "sema"
+        },
+        {
+          "id": "b118",
+          "tokoh": "sema",
+          "teks": "I am a traffic light. It is my one skill.",
+          "ekspresi": "senang",
+          "ke": "pip"
+        },
+        {
+          "id": "b119",
+          "tokoh": "bow",
+          "teks": "Candlelight dinner, honoured guests!",
+          "ekspresi": "gembira",
+          "aksi": {
+            "jenis": "masuk",
+            "dari": "luar-kiri",
+            "ke": [
+              -1.2,
+              1.2
+            ]
+          }
+        },
+        {
+          "id": "b120",
+          "tokoh": "pip",
+          "teks": "I have lights too! Look! Look!",
+          "ekspresi": "gembira",
+          "simbol": "nada",
+          "aksi": {
+            "jenis": "nyala"
+          }
+        },
+        {
+          "id": "b121",
+          "tokoh": "tawi",
+          "teks": "Thank you. But the broadcast needs power. I have almost none.",
+          "ekspresi": "lemah",
+          "simbol": "baterai",
+          "aksi": {
+            "jenis": "getar",
+            "mulai": 2.5
+          }
+        },
+        {
+          "id": "b122",
+          "tokoh": "grit",
+          "teks": "",
+          "ekspresi": "marah",
+          "ke": "tawi",
+          "durasi": 2.5
+        },
+        {
+          "id": "b123",
+          "tokoh": "grit",
+          "teks": "Fine. Take some of mine. Five minutes.",
+          "ekspresi": "netral",
+          "ke": "tawi",
+          "sfx": [
+            "daya-naik"
+          ],
+          "aksi": [
+            {
+              "jenis": "ke-titik",
+              "ke": [
+                0.9,
+                0.5
+              ]
+            },
+            {
+              "jenis": "nyala",
+              "oleh": "tawi",
+              "mulai": 2.2
+            },
+            {
+              "jenis": "ubah-mode",
+              "oleh": "tawi",
+              "mode": "roda+tangan+antena",
+              "mulai": 2.3
+            }
+          ]
+        },
+        {
+          "id": "b124",
+          "tokoh": "tawi",
+          "teks": "Grit...",
+          "ekspresi": "cinta",
+          "simbol": "hati",
+          "ke": "grit"
+        },
+        {
+          "id": "b125",
+          "tokoh": "grit",
+          "teks": "Don't make it weird. Four minutes now.",
+          "ekspresi": "marah",
+          "ke": "tawi"
+        },
+        {
+          "id": "b126",
+          "tokoh": "warden",
+          "teks": "Unauthorized light display. After dark.",
+          "ekspresi": "curiga",
+          "aksi": {
+            "jenis": "masuk",
+            "dari": "luar-kanan",
+            "ke": [
+              2.2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "b127",
+          "tokoh": "pip",
+          "teks": "Not again.",
+          "ekspresi": "takut",
+          "simbol": "tetes"
+        },
+        {
+          "id": "b128",
+          "tokoh": "warden",
+          "teks": "...Permit granted. I will supervise.",
+          "ekspresi": "netral"
+        },
+        {
+          "id": "b129",
+          "tokoh": "sprout",
+          "teks": "Hello, humans. Your tomatoes are fine.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "nada": "[gently]"
+        },
+        {
+          "id": "b130",
+          "tokoh": "pip",
+          "teks": "Sprout answered!",
+          "ekspresi": "gembira",
+          "simbol": "!"
+        },
+        {
+          "id": "b131",
+          "tokoh": "tawi",
+          "teks": "Humans, this is everyone.",
+          "ekspresi": "gembira",
+          "ke": "kamera",
+          "kamera": {
+            "preset": "wide",
+            "on": [
+              "tawi",
+              "pip",
+              "grit",
+              "sema",
+              "bow",
+              "warden",
+              "sprout"
+            ],
+            "luncur": 2.5
+          }
+        },
+        {
+          "id": "b132",
+          "tokoh": "tawi",
+          "teks": "We're the only lights in the city now.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "nada": "[warm]"
+        }
+      ]
+    },
+    {
+      "latar": "arsip",
+      "waktu": "fajar",
+      "cuaca": "cerah",
+      "bab": "One More Thing",
+      "transisi": "gelap",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": [
+            -2.2,
+            0.9
+          ],
+          "mode": "antena",
+          "hadap": 0
+        },
+        {
+          "id": "pip",
+          "di": "rak-b",
+          "tinggi": 2.4,
+          "ekspresi": "ngantuk"
+        },
+        {
+          "id": "kraa",
+          "di": "tangga",
+          "pegang": "baut-kraa"
+        },
+        {
+          "id": "grit",
+          "di": "luar-pintu",
+          "tersembunyi": true
+        }
+      ],
+      "properti": [
+        {
+          "id": "baut-kraa",
+          "jenis": "baut",
+          "di": "tangga"
+        },
+        {
+          "id": "jam-fokus",
+          "jenis": "foto",
+          "di": [
+            0,
+            -4.8
+          ],
+          "y": 2.25,
+          "skala": 0.02
+        }
+      ],
+      "baris": [
+        {
+          "id": "b133",
+          "tokoh": "tawi",
+          "teks": "Good morning. Fully charged. Grit wants five minutes back.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "simbol": {
+            "pip": "zzz"
+          },
+          "kamera": {
+            "preset": "medium",
+            "on": "tawi"
+          }
+        },
+        {
+          "id": "b134",
+          "tokoh": "tawi",
+          "teks": "Last night we finished the show. Four minutes and fifty-nine seconds.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b135",
+          "tokoh": "grit",
+          "teks": "Fifty-eight. I counted.",
+          "ekspresi": "netral",
+          "aksi": [
+            {
+              "jenis": "masuk",
+              "dari": "luar-pintu",
+              "ke": [
+                2.5,
+                0.9
+              ]
+            },
+            {
+              "jenis": "keluar",
+              "ke": "luar-pintu",
+              "mulai": 1.2
+            }
+          ],
+          "kamera": {
+            "preset": "wide",
+            "on": [
+              "tawi",
+              "grit"
+            ]
+          }
+        },
+        {
+          "id": "b136",
+          "tokoh": "tawi",
+          "teks": "One more thing for you, humans.",
+          "ekspresi": "fokus",
+          "aksi": {
+            "jenis": "toleh",
+            "ke": "jam-fokus"
+          }
+        },
+        {
+          "id": "b137",
+          "tokoh": "tawi",
+          "teks": "Every clock in this city stopped at the same minute. This one too.",
+          "ekspresi": "fokus",
+          "kamera": {
+            "preset": "insert",
+            "on": "jam-fokus"
+          }
+        },
+        {
+          "id": "b138",
+          "tokoh": "tawi",
+          "teks": "Maybe you all went to the same meeting.",
+          "ekspresi": "curiga",
+          "ke": "kamera"
+        },
+        {
+          "id": "b139",
+          "tokoh": "tawi",
+          "teks": "If you know where you went, tell me. I read everything.",
+          "ekspresi": "senang",
+          "ke": "kamera"
+        },
+        {
+          "id": "b140",
+          "tokoh": "tawi",
+          "teks": "Tawi, signing off. Stay charged.",
+          "ekspresi": "senang",
+          "ke": "kamera",
+          "aksi": {
+            "jenis": "lambai"
+          }
+        },
+        {
+          "id": "b141",
+          "tokoh": "kraa",
+          "teks": "Stay charged! Kraa!",
+          "simbol": "nada"
+        },
+        {
+          "id": "b142",
+          "tokoh": "tawi",
+          "teks": "",
+          "ekspresi": "senang",
+          "durasi": 20,
+          "kamera": "estab",
+          "simbol": {
+            "pip": "zzz"
+          }
+        }
+      ]
+    }
+  ]
+}

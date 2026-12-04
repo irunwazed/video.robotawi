@@ -1,0 +1,22 @@
+{
+  "_petunjuk": "Bahasa dubbing aktif + glosarium istilah tetap (dipakai /bahasa saat menerjemahkan). panjang = perkiraan rasio lama ucapan terhadap English (untuk cek muat sebelum ada audio). Nama robot TIDAK diterjemahkan.",
+  "aktif": ["es-419", "pt-BR", "id", "hi"],
+  "info": {
+    "es-419": { "nama": "Español (Latinoamérica)", "panjang": 1.18 },
+    "pt-BR": { "nama": "Português (Brasil)", "panjang": 1.15 },
+    "id": { "nama": "Bahasa Indonesia", "panjang": 1.12 },
+    "hi": { "nama": "हिन्दी", "panjang": 1.1 }
+  },
+  "glosarium": {
+    "The Quiet": { "es-419": "El Silencio", "pt-BR": "O Silêncio", "id": "Hari Hening", "hi": "द क्वाइट (ख़ामोशी)" },
+    "Archive Log": { "es-419": "Registro del Archivo", "pt-BR": "Registro do Arquivo", "id": "Catatan Arsip", "hi": "आर्काइव लॉग" },
+    "The Depot": { "es-419": "El Depósito", "pt-BR": "O Depósito", "id": "Depo", "hi": "डिपो" },
+    "The Archive": { "es-419": "El Archivo", "pt-BR": "O Arquivo", "id": "Arsip", "hi": "आर्काइव" },
+    "Rooftop Garden": { "es-419": "el Jardín de la Azotea", "pt-BR": "o Jardim do Terraço", "id": "Kebun Atap", "hi": "छत का बगीचा" },
+    "Flooded Line": { "es-419": "la Línea Inundada", "pt-BR": "a Linha Inundada", "id": "Jalur Banjir", "hi": "डूबी लाइन" },
+    "Tower of Lights": { "es-419": "la Torre de Luces", "pt-BR": "a Torre das Luzes", "id": "Menara Cahaya", "hi": "रोशनी की मीनार" },
+    "human / humans": { "es-419": "humano / humanos", "pt-BR": "humano / humanos", "id": "manusia", "hi": "इंसान" },
+    "Rule fourteen (Sema)": { "es-419": "Regla catorce", "pt-BR": "Regra catorze", "id": "Aturan empat belas", "hi": "नियम चौदह" },
+    "VIOLATION (Warden)": { "es-419": "INFRACCIÓN", "pt-BR": "INFRAÇÃO", "id": "PELANGGARAN", "hi": "उल्लंघन" }
+  }
+}

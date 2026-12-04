@@ -87,7 +87,7 @@ const Dalam: React.FC<{ buat: () => Dunia3D; kunci: string; f: number; kualitas:
     }
   };
   sinkron(f);
-  useFrame(() => {
+  useFrame(() => { // cek-kode: boleh (hanya menggambar keadaan frame Remotion `f`, tanpa waktu nyata)
     sinkron(f);
     if (komposer) {
       const ukuran = new THREE.Vector2();

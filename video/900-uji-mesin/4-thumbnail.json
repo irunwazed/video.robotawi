@@ -1,0 +1,141 @@
+{
+  "pilihan": "a",
+  "varian": [
+    {
+      "id": "a",
+      "latar": "depot",
+      "waktu": "siang",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "panggung",
+          "mode": "kubus",
+          "hadap": 0,
+          "tersembunyi": false,
+          "daya": 1
+        },
+        {
+          "id": "grit",
+          "di": "bengkel",
+          "tersembunyi": false,
+          "daya": 1
+        },
+        {
+          "id": "pip",
+          "di": [
+            1.8,
+            1.4
+          ],
+          "tersembunyi": false,
+          "daya": 1
+        }
+      ],
+      "properti": [
+        {
+          "id": "baut",
+          "di": [
+            -1.2,
+            1.6
+          ]
+        }
+      ],
+      "kamera": {
+        "preset": "wide",
+        "on": [
+          "tawi",
+          "grit",
+          "pip"
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "latar": "depot",
+      "waktu": "siang",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "panggung",
+          "mode": "kubus",
+          "hadap": 0,
+          "tersembunyi": false,
+          "daya": 1
+        },
+        {
+          "id": "grit",
+          "di": "bengkel",
+          "tersembunyi": false,
+          "daya": 1
+        },
+        {
+          "id": "pip",
+          "di": [
+            1.8,
+            1.4
+          ],
+          "tersembunyi": false,
+          "daya": 1
+        }
+      ],
+      "properti": [
+        {
+          "id": "baut",
+          "di": [
+            -1.2,
+            1.6
+          ]
+        }
+      ],
+      "kamera": {
+        "preset": "close",
+        "on": "tawi"
+      },
+      "simbol": {
+        "tawi": "?"
+      }
+    },
+    {
+      "id": "c",
+      "latar": "depot",
+      "waktu": "siang",
+      "robot": [
+        {
+          "id": "tawi",
+          "di": "panggung",
+          "mode": "kubus",
+          "hadap": 0,
+          "tersembunyi": false,
+          "daya": 1
+        },
+        {
+          "id": "grit",
+          "di": "bengkel",
+          "tersembunyi": false,
+          "daya": 1
+        },
+        {
+          "id": "pip",
+          "di": [
+            1.8,
+            1.4
+          ],
+          "tersembunyi": false,
+          "daya": 1
+        }
+      ],
+      "properti": [
+        {
+          "id": "baut",
+          "di": [
+            -1.2,
+            1.6
+          ]
+        }
+      ],
+      "kamera": {
+        "preset": "full",
+        "on": "grit"
+      }
+    }
+  ]
+}

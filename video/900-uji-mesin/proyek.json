@@ -1,0 +1,25 @@
+{
+  "id": "900-uji-mesin",
+  "judul": "Engine test: a bolt goes missing",
+  "format": "lebar",
+  "bahasa": [
+    "es-419",
+    "pt-BR",
+    "id",
+    "hi"
+  ],
+  "status": {
+    "naskah": "lewati",
+    "adegan": "kasar",
+    "pratinjau": "kasar",
+    "suara": "kasar",
+    "thumbnail": "kasar",
+    "bahasa": "belum",
+    "render": "kasar"
+  },
+  "perBahasa": {
+    "id": {
+      "suara": "kasar"
+    }
+  }
+}

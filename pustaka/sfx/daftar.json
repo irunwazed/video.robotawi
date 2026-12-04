@@ -1,0 +1,39 @@
+{
+  "_petunjuk": "Pustaka efek suara Robotawi. prompt (English) + durasi (detik) untuk ElevenLabs Sound Effects; volume = pengali (1 = normal); lisensi wajib (eleven-sfx = dibuat dengan paket berbayar sendiri, boleh komersial). sumber 'manual' = file milik sendiri/bebas royalti di audio/<id>.mp3. Bunyi emote robot = bip/servo/LED, BUKAN suara manusia. File dibuat: npm run sfx -- buat --bayar (sesudah disetujui). Jangan memakai potongan suara dari film/TV/kreator lain.",
+  "efek": {
+    "cicit-senang": { "prompt": "cute small robot happy chirp, two rising electronic beeps", "durasi": 0.6, "volume": 0.7, "lisensi": "eleven-sfx" },
+    "cicit-gembira": { "prompt": "excited little robot trilling beeps, playful rising arpeggio", "durasi": 0.9, "volume": 0.7, "lisensi": "eleven-sfx" },
+    "bip-sedih": { "prompt": "sad small robot descending electronic beep, soft", "durasi": 0.8, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "dengung-marah": { "prompt": "annoyed robot low electric buzz with short grumble", "durasi": 0.7, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "bip-kaget": { "prompt": "startled robot sharp double beep with tiny servo jolt", "durasi": 0.5, "volume": 0.8, "lisensi": "eleven-sfx" },
+    "bip-tanya": { "prompt": "curious robot questioning beep, rising pitch at end", "durasi": 0.5, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "getar-takut": { "prompt": "nervous robot trembling metal rattle with shaky beeps", "durasi": 0.9, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "bip-cinta": { "prompt": "soft warm robot coo, gentle sweet electronic tones", "durasi": 0.8, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "bip-ngantuk": { "prompt": "sleepy robot slow powering-down hum yawn", "durasi": 1.0, "volume": 0.5, "lisensi": "eleven-sfx" },
+    "glitch-error": { "prompt": "robot glitch error, digital stutter and short static burst", "durasi": 0.8, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "bip-curiga": { "prompt": "suspicious robot scanning beep, slow low tones", "durasi": 0.7, "volume": 0.5, "lisensi": "eleven-sfx" },
+    "daya-turun": { "prompt": "robot powering down, descending whine fading out", "durasi": 1.4, "volume": 0.7, "lisensi": "eleven-sfx" },
+    "daya-naik": { "prompt": "small robot powering up, rising whine and soft chime", "durasi": 1.2, "volume": 0.7, "lisensi": "eleven-sfx" },
+    "servo-keluar": { "prompt": "mechanical module sliding out of a metal box, servo whirr and click", "durasi": 0.7, "volume": 0.7, "lisensi": "eleven-sfx" },
+    "servo-masuk": { "prompt": "mechanical module retracting into a metal box, servo whirr and soft clunk", "durasi": 0.7, "volume": 0.7, "lisensi": "eleven-sfx" },
+    "servo-pendek": { "prompt": "short small servo motor whirr", "durasi": 0.3, "volume": 0.5, "lisensi": "eleven-sfx" },
+    "roda-gelinding": { "prompt": "small rubber wheels rolling on concrete, light motor hum, loopable", "durasi": 2.0, "volume": 0.4, "lisensi": "eleven-sfx" },
+    "langkah-logam": { "prompt": "light metal robot footsteps on pavement, steady", "durasi": 2.0, "volume": 0.5, "lisensi": "eleven-sfx" },
+    "pegas-lompat": { "prompt": "springy robot jump, metal spring boing, short", "durasi": 0.5, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "dentang-mendarat": { "prompt": "small metal robot landing on concrete, clank", "durasi": 0.4, "volume": 0.7, "lisensi": "eleven-sfx" },
+    "jatuh-logam": { "prompt": "metal box robot tipping over and clattering on the ground", "durasi": 0.9, "volume": 0.8, "lisensi": "eleven-sfx" },
+    "capit": { "prompt": "robot claw gripper closing on an object, mechanical snip click", "durasi": 0.4, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "taruh-benda": { "prompt": "placing a small object down on a wooden table, soft knock", "durasi": 0.3, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "klik-tombol": { "prompt": "pressing a chunky plastic button, click", "durasi": 0.2, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "getar-logam": { "prompt": "metal panel rattling and vibrating briefly", "durasi": 0.6, "volume": 0.6, "lisensi": "eleven-sfx" },
+    "pop-simbol": { "prompt": "soft cartoon UI pop, bubble appear", "durasi": 0.25, "volume": 0.4, "lisensi": "eleven-sfx" },
+    "whoosh-lembut": { "prompt": "soft gentle whoosh transition", "durasi": 0.6, "volume": 0.4, "lisensi": "eleven-sfx" },
+    "baling-baling-kecil": { "prompt": "tiny drone propellers buzzing steadily, loopable", "durasi": 3.0, "volume": 0.3, "lisensi": "eleven-sfx" },
+    "baling-baling-besar": { "prompt": "boxy patrol drone rotors humming steadily, loopable", "durasi": 3.0, "volume": 0.3, "lisensi": "eleven-sfx" }
+  },
+  "suasana": {
+    "suasana-depot": { "prompt": "quiet abandoned bus depot ambience, birds, light breeze, distant wind chimes, no traffic, loopable", "durasi": 15, "volume": 0.35, "lisensi": "eleven-sfx" },
+    "suasana-kota": { "prompt": "empty overgrown city street ambience, wind between buildings, birds, distant creaking metal, no cars, loopable", "durasi": 15, "volume": 0.35, "lisensi": "eleven-sfx" },
+    "suasana-arsip": { "prompt": "quiet old library interior ambience, soft room tone, occasional creak, faint dust, loopable", "durasi": 15, "volume": 0.3, "lisensi": "eleven-sfx" }
+  }
+}
