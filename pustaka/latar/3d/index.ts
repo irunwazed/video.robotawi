@@ -11,8 +11,8 @@ export type Set3D = {
   root: THREE.Group;
   /** lampu praktis di set (jalan, jendela): panggung memilih 4 terdekat */
   lampu: LampuPraktis[];
-  /** animasi set yang murni dari waktu (daun, air, kedip lampu) */
-  perbarui?: (t: number, kamera: THREE.Camera) => void;
+  /** animasi set yang murni dari waktu (daun, air, kedip lampu) dan keadaan dunia (bukaan pintu 0..1) */
+  perbarui?: (t: number, kamera: THREE.Camera, keadaan?: { pintu: number }) => void;
 };
 
 const PEMBANGUN: Record<string, (o: OpsiSet) => Set3D> = {};

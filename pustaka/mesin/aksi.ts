@@ -86,15 +86,18 @@ const potongKotak = (a: V3, b: V3, k: [number, number, number, number]) => {
   return uji(-dx, a[0] - k[0]) && uji(dx, k[2] - a[0]) && uji(-dz, a[2] - k[1]) && uji(dz, k[3] - a[2]) && t1 - t0 > 1e-4;
 };
 
-/** jalur yang memutari halangan (maks 3 halangan berurutan), lewat sudut kotak yang diperbesar sejari-jari robot */
+const diDalam = (p: V3, q: [number, number, number, number]) => p[0] > q[0] && p[0] < q[2] && p[2] > q[1] && p[2] < q[3];
+
+/** jalur yang memutari halangan (maks 6 halangan berurutan), lewat sudut kotak yang diperbesar sejari-jari robot.
+ *  Kotak yang memuat ujung ruas (mis. robot yang didekati) tidak dihindari. */
 const jalurAman = (titik: V3[], halangan: Kotak[], r: number) => {
   const kotak = halangan.filter((h) => h.max[1] > 0.12).map((h) => [h.min[0] - r - 0.06, h.min[2] - r - 0.06, h.max[0] + r + 0.06, h.max[2] + r + 0.06] as [number, number, number, number]);
   const hasil: V3[] = [titik[0]];
   for (let i = 1; i < titik.length; i++) {
     let a = hasil[hasil.length - 1];
     const b = titik[i];
-    for (let ulang = 0; ulang < 3; ulang++) {
-      const k = kotak.find((q) => potongKotak(a, b, q) && !(a[0] > q[0] && a[0] < q[2] && a[2] > q[1] && a[2] < q[3]));
+    for (let ulang = 0; ulang < 6; ulang++) {
+      const k = kotak.find((q) => potongKotak(a, b, q) && !diDalam(a, q) && !diDalam(b, q));
       if (!k) break;
       const y = a[1];
       const sudut: V3[] = [[k[0], y, k[1]], [k[2], y, k[1]], [k[2], y, k[3]], [k[0], y, k[3]]];
@@ -104,6 +107,10 @@ const jalurAman = (titik: V3[], halangan: Kotak[], r: number) => {
         for (let j = 1; j < p.length; j++) if (kotak.some((q) => q === k && potongKotak(p[j - 1], p[j], [q[0] + 0.01, q[1] + 0.01, q[2] - 0.01, q[3] - 0.01]))) return;
         let L = 0;
         for (let j = 1; j < p.length; j++) L += jarak2(p[j - 1], p[j]);
+        // hukuman: titik belok di dalam kotak lain (pasti menembus) dan ruas yang memotong kotak lain
+        for (const t of lewat) for (const q of kotak) if (q !== k && diDalam(t, q)) L += 100;
+        for (let j = 1; j < p.length; j++)
+          for (const q of kotak) if (q !== k && !diDalam(p[j - 1], q) && !diDalam(p[j], q) && potongKotak(p[j - 1], p[j], q)) L += 10;
         if (L < panjang) { panjang = L; terbaik = lewat; }
       };
       for (let s = 0; s < 4; s++) { coba([sudut[s]]); coba([sudut[s], sudut[(s + 1) % 4]]); coba([sudut[s], sudut[(s + 3) % 4]]); }
@@ -161,8 +168,12 @@ export class Perencana {
     this.r = { latar, depan, awal: {}, propertiAwal: {}, gerak: [], gestur: [], mode: [], daya: [], properti: [], toleh: [], catatan: [] };
     if (!latar) this.r.catatan.push(`latar "${adg.latar}" tidak dikenal: dipakai panggung polos`);
     for (const p of adg.properti ?? []) {
-      const pos = this.posTitik(p.di) ?? [0, 0, 0];
+      let pos = this.posTitik(p.di) ?? [0, 0, 0];
       pos[1] = p.y ?? pos[1];
+      // benda yang melayang di depan meja/bangku diletakkan di atasnya
+      const diLetak = this.letakkan(pos, false);
+      if (Math.hypot(diLetak[0] - pos[0], diLetak[2] - pos[2]) > 0.3) this.r.catatan.push(`properti ${p.id}: tidak ada alas di [${pos[0]}, ${pos[2]}]; diletakkan di atas ${this.alasDi(diLetak)}`);
+      pos = diLetak;
       this.r.propertiAwal[p.id] = { jenis: p.jenis ?? p.id, pos, yaw: rad(p.hadap ?? 0), nyala: p.nyala ?? adg.waktu === "malam", skala: p.skala ?? 1, tampak: !p.tersembunyi };
       this.prop[p.id] = { pos: [...pos] as V3, dipegang: null, nyala: this.r.propertiAwal[p.id].nyala };
     }
@@ -177,6 +188,16 @@ export class Perencana {
       if (p.pegang && this.prop[p.pegang]) this.prop[p.pegang].dipegang = p.id;
       this.kini[p.id] = k;
     }
+    // posisi awal: robot yang menembus benda atau robot sebelumnya digeser ke tempat kosong terdekat
+    for (const p of adg.robot) this.abaikan.add(p.id);
+    for (const p of adg.robot) {
+      const k = this.kini[p.id];
+      this.abaikan.delete(p.id);
+      if (!k || !k.tampak) continue;
+      if (typeof p.di === "string" && this.r.latar?.titik[p.di]?.jenis === "luar") continue;
+      k.pos = this.bebaskan(p.id, k.pos, { jepit: Array.isArray(p.di), alasan: "posisi awal" });
+    }
+    this.abaikan.clear();
     // hadap awal: angka = derajat dari arah depan; sasaran = ke arahnya; kosong = ke tengah kelompok (atau ke kamera)
     const ids = Object.keys(this.kini);
     for (const p of adg.robot) {
@@ -254,14 +275,16 @@ export class Perencana {
   }
 
   /** tambah gerak dari posisi kini ke `ke` (lewat titik antara), kembalikan frame selesai */
-  private gerakKe(id: string, f: number, tujuan: V3[], o: { a?: Aksi; jenis?: Gerak["jenis"]; muncul?: boolean; hilang?: boolean; tinggiLompat?: number; durasi?: number } = {}) {
+  private gerakKe(id: string, f: number, tujuan: V3[], o: { a?: Aksi; jenis?: Gerak["jenis"]; muncul?: boolean; hilang?: boolean; tinggiLompat?: number; durasi?: number; kecuali?: string } = {}) {
     const k = this.kini[id];
     const info = cariRobot(id);
     if (o.jenis !== "lompat" && !k.terbang) f = this.siapkanTawi(id, f, "gerak", tujuan.some((t) => Math.abs(t[1] - k.pos[1]) > 0.3));
-    const halangan = k.terbang ? [] : this.r.latar?.penghalang ?? [];
-    const jalur = o.jenis === "lompat" ? [k.pos, ...tujuan] : jalurAman([k.pos, ...tujuan], halangan, info.radius);
+    const halangan = this.halanganLatar(id, k.pos);
+    // robot lain yang diam (posisi rencana saat ini) juga dihindari; yang sedang ditinggalkan robot "masuk" belum tampak
+    const lainnya = this.halanganRobot(id, k.pos, o.kecuali);
+    const jalur = o.jenis === "lompat" ? [k.pos, ...tujuan] : jalurAman([k.pos, ...tujuan], [...halangan, ...lainnya], info.radius);
     for (let i = 1; i < jalur.length; i++)
-      if (!k.terbang && halangan.some((h) => h.max[1] > 0.12 && potongKotak(jalur[i - 1], jalur[i], [h.min[0] + 0.02, h.min[2] + 0.02, h.max[0] - 0.02, h.max[2] - 0.02])))
+      if (halangan.some((h) => h.max[1] > 0.12 && potongKotak(jalur[i - 1], jalur[i], [h.min[0] + 0.02, h.min[2] + 0.02, h.max[0] - 0.02, h.max[2] - 0.02])))
         this.r.catatan.push(`${id}: jalur menembus halangan di sekitar [${jalur[i][0].toFixed(1)}, ${jalur[i][2].toFixed(1)}] (beri "lewat")`);
     const kum = kumulatif(jalur);
     const total = kum[kum.length - 1];
@@ -290,6 +313,117 @@ export class Perencana {
     return cariRobot(id).radius + (id === "tawi" ? 0.22 : 0.35);
   }
 
+  // ---------- alas benda: meja, bangku ----------
+
+  /** nama permukaan di bawah titik (untuk catatan) */
+  private alasDi(p: V3) {
+    return this.r.latar?.permukaan?.find((s) => p[0] >= s.min[0] && p[0] <= s.max[0] && p[2] >= s.min[1] && p[2] <= s.max[1])?.nama ?? "lantai";
+  }
+
+  /** letak benda yang tidak melayang: di atas permukaan di bawahnya, atau (bila melayang setinggi meja / `cari`)
+   *  di atas permukaan terdekat dalam 1,2 m. Benda tinggi (> 1,5 m, mis. di dinding) dibiarkan. */
+  private letakkan(p: V3, cari: boolean): V3 {
+    const daftar = this.r.latar?.permukaan ?? [];
+    if (p[1] > 1.5 || !daftar.length) return p;
+    const di = daftar.find((s) => p[0] >= s.min[0] && p[0] <= s.max[0] && p[2] >= s.min[1] && p[2] <= s.max[1]);
+    if (di) return [p[0], di.y, p[2]];
+    if (!cari && p[1] < 0.05) return p;
+    let terbaik: V3 | null = null, min = 1.2;
+    for (const s of daftar) {
+      const x = Math.min(s.max[0] - 0.08, Math.max(s.min[0] + 0.08, p[0])), z = Math.min(s.max[1] - 0.08, Math.max(s.min[1] + 0.08, p[2]));
+      const d = Math.hypot(x - p[0], z - p[2]);
+      if (d < min) { min = d; terbaik = [x, s.y, z]; }
+    }
+    return terbaik ?? (cari ? p : [p[0], 0, p[2]]);
+  }
+
+  // ---------- anti-tembus: halangan latar, robot lain, batas ----------
+
+  /** robot yang belum ditempatkan (hanya saat konstruktor) tidak dianggap halangan */
+  private abaikan = new Set<string>();
+
+  /** rentang tinggi tubuh robot (y bawah, y atas) bila berada di pos */
+  private rentangY(id: string, pos: V3): [number, number] {
+    const info = cariRobot(id);
+    if (this.kini[id]?.terbang) return [pos[1] - info.tinggi / 2, pos[1] + info.tinggi / 2];
+    return [pos[1], pos[1] + info.tinggi + (id === "tawi" ? 0.4 : 0)];
+  }
+
+  /** halangan latar yang setinggi tubuh robot di pos (robot terbang hanya terhalang benda tinggi) */
+  private halanganLatar(id: string, pos: V3) {
+    const [y0, y1] = this.rentangY(id, pos);
+    return (this.r.latar?.penghalang ?? []).filter((h) => h.max[1] > Math.max(0.12, y0 + 0.02) && h.min[1] < y1);
+  }
+
+  /** robot lain yang tampak dan setinggi tubuh robot ini, sebagai kotak */
+  private halanganRobot(id: string, pos: V3, kecuali?: string): Kotak[] {
+    const [y0, y1] = this.rentangY(id, pos);
+    const hasil: Kotak[] = [];
+    for (const [lain, k] of Object.entries(this.kini)) {
+      if (lain === id || lain === kecuali || !k.tampak || this.abaikan.has(lain)) continue;
+      const [b0, b1] = this.rentangY(lain, k.pos);
+      if (b1 <= y0 || b0 >= y1) continue;
+      const r = cariRobot(lain).radius;
+      hasil.push({ min: [k.pos[0] - r, Math.max(0.13, b0), k.pos[2] - r], max: [k.pos[0] + r, b1, k.pos[2] + r], nama: lain });
+    }
+    return hasil;
+  }
+
+  /** nama benda/robot yang ditembus robot bila berdiri di p, atau null */
+  private bentrok(id: string, p: V3, jepit: boolean, kecuali?: string): string | null {
+    const r = cariRobot(id).radius;
+    for (const h of this.halanganLatar(id, p))
+      if (p[0] > h.min[0] - r - 0.1 && p[0] < h.max[0] + r + 0.1 && p[2] > h.min[2] - r - 0.1 && p[2] < h.max[2] + r + 0.1) return h.nama ?? "halangan";
+    const [y0, y1] = this.rentangY(id, p);
+    for (const [lain, k] of Object.entries(this.kini)) {
+      if (lain === id || lain === kecuali || !k.tampak || this.abaikan.has(lain)) continue;
+      const [b0, b1] = this.rentangY(lain, k.pos);
+      if (b1 <= y0 || b0 >= y1) continue;
+      // uji kotak (bukan lingkaran) agar tujuan tidak jatuh di dalam kotak robot yang dipakai jalurAman
+      const s = r + cariRobot(lain).radius + 0.1;
+      if (Math.abs(p[0] - k.pos[0]) < s && Math.abs(p[2] - k.pos[2]) < s) return lain;
+    }
+    const b = this.r.latar?.batas;
+    if (jepit && b && (p[0] < b[0] - 1e-6 || p[0] > b[2] + 1e-6 || p[2] < b[1] - 1e-6 || p[2] > b[3] + 1e-6)) return "batas";
+    return null;
+  }
+
+  /** geser titik ke tempat kosong terdekat (cincin 16 arah, bertingkat 0.15 m); setara → yang lebih dekat ke kamera */
+  private bebaskan(id: string, p: V3, o: { jepit?: boolean; kecuali?: string; alasan?: string } = {}): V3 {
+    const jepit = o.jepit ?? false;
+    const b = this.r.latar?.batas;
+    if (jepit && b) p = [Math.min(b[2], Math.max(b[0], p[0])), p[1], Math.min(b[3], Math.max(b[1], p[2]))];
+    const awal = this.bentrok(id, p, jepit, o.kecuali);
+    if (!awal) return p;
+    const dx = Math.sin(this.r.depan), dz = Math.cos(this.r.depan);
+    for (let n = 1; n <= 27; n++) {
+      const d = n * 0.15;
+      let terbaik: V3 | null = null, skor = -Infinity;
+      for (let i = 0; i < 16; i++) {
+        const s = (i / 16) * Math.PI * 2;
+        const c: V3 = [p[0] + Math.sin(s) * d, p[1], p[2] + Math.cos(s) * d];
+        if (this.bentrok(id, c, jepit, o.kecuali)) continue;
+        const nilai = (c[0] - p[0]) * dx + (c[2] - p[2]) * dz;
+        if (nilai > skor + 1e-9) { skor = nilai; terbaik = c; }
+      }
+      if (terbaik) {
+        if (d > 0.3) this.r.catatan.push(`${id}: ${o.alasan ?? "tujuan"} digeser ${d.toFixed(2)} m (menembus ${awal})`);
+        return terbaik;
+      }
+    }
+    this.r.catatan.push(`${id}: ${o.alasan ?? "tujuan"} menembus ${awal} dan tidak ada tempat kosong di dekatnya`);
+    return p;
+  }
+
+  /** titik di tepi batas terdekat dengan titik luar layar (ambang masuk/keluar), atau null bila p di dalam batas */
+  private ambang(id: string, p: V3): V3 | null {
+    const b = this.r.latar?.batas;
+    if (!b) return null;
+    const x = Math.min(b[2], Math.max(b[0], p[0])), z = Math.min(b[3], Math.max(b[1], p[2]));
+    if (Math.abs(x - p[0]) < 1e-6 && Math.abs(z - p[2]) < 1e-6) return null;
+    return this.bebaskan(id, [x, p[1], z], { jepit: true, alasan: "ambang masuk/keluar" });
+  }
+
   /** rencanakan semua aksi satu baris; kembalikan frame selesai aksi terakhir (≥ fMulai) */
   baris(b: BarisDialog, fMulai: number): number {
     const daftar = !b.aksi ? [] : Array.isArray(b.aksi) ? b.aksi : [b.aksi];
@@ -313,28 +447,40 @@ export class Perencana {
           let tujuan = this.posSasaran(a.ke, id);
           if (!tujuan) { this.r.catatan.push(`${id} ke-titik: sasaran "${String(a.ke)}" tidak dikenal`); break; }
           // ke robot/benda: berhenti di sampingnya
-          if (typeof a.ke === "string" && this.kini[a.ke]) {
-            tujuan = this.titikDekat(id, tujuan, info.radius + cariRobot(a.ke).radius + 0.15) ?? k.pos;
+          const keRobot = typeof a.ke === "string" && this.kini[a.ke] ? a.ke : undefined;
+          if (keRobot) {
+            const dekat = this.titikDekat(id, tujuan, info.radius + cariRobot(keRobot).radius + 0.15);
+            tujuan = dekat ? this.bebaskan(id, dekat, { kecuali: keRobot }) : k.pos;
           } else if (typeof a.ke === "string" && this.prop[a.ke]) {
             // berhenti tepat dalam jangkauan tangan, supaya "ambil" berikutnya tidak perlu melangkah lagi
-            tujuan = this.titikDekat(id, tujuan, this.jangkauan(id) - 0.06) ?? k.pos;
-          } else if (k.terbang) tujuan[1] += k.tinggiTerbang;
-          selesai = this.gerakKe(id, f, [...lewat, tujuan], { a, durasi: a.durasi });
+            const dekat = this.titikDekat(id, tujuan, this.jangkauan(id) - 0.06);
+            tujuan = dekat ? this.bebaskan(id, dekat) : k.pos;
+          } else {
+            if (k.terbang) tujuan[1] += k.tinggiTerbang;
+            tujuan = this.bebaskan(id, tujuan, { jepit: Array.isArray(a.ke) });
+          }
+          selesai = this.gerakKe(id, f, [...lewat, tujuan], { a, durasi: a.durasi, kecuali: keRobot });
           break;
         }
         case "masuk": {
-          const tujuan = this.posSasaran(a.ke, id) ?? [...k.pos] as V3;
+          let tujuan = this.posSasaran(a.ke, id) ?? [...k.pos] as V3;
           const dari = this.posTitik(a.dari) ?? this.luarTerdekat(tujuan);
           if (k.terbang) { dari[1] += k.tinggiTerbang; if (!this.posSasaran(a.ke, id)) { /* tetap di ketinggian */ } else tujuan[1] += k.tinggiTerbang; }
           k.pos = dari;
           k.tampak = false;
-          selesai = this.gerakKe(id, f, [...(a.lewat ?? []).map((t) => this.posTitik(t)).filter((t): t is V3 => !!t), tujuan], { a, muncul: true, durasi: a.durasi });
+          tujuan = this.bebaskan(id, tujuan, { jepit: Array.isArray(a.ke) });
+          // dari luar layar lewat ambang di tepi batas (pintu/celah pagar), bukan menembus dinding
+          const ambang = this.ambang(id, dari);
+          const lewat = (a.lewat ?? []).map((t) => this.posTitik(t)).filter((t): t is V3 => !!t);
+          selesai = this.gerakKe(id, f, [...(ambang && !a.lewat ? [ambang] : []), ...lewat, tujuan], { a, muncul: true, durasi: a.durasi });
           break;
         }
         case "keluar": {
           const tujuan = this.posTitik(a.ke as Titik) ?? this.luarTerdekat(k.pos);
           if (k.terbang) tujuan[1] = k.pos[1];
-          selesai = this.gerakKe(id, f, [...(a.lewat ?? []).map((t) => this.posTitik(t)).filter((t): t is V3 => !!t), tujuan], { a, hilang: true, durasi: a.durasi });
+          const ambang = this.ambang(id, tujuan);
+          const lewat = (a.lewat ?? []).map((t) => this.posTitik(t)).filter((t): t is V3 => !!t);
+          selesai = this.gerakKe(id, f, [...lewat, ...(ambang && !a.lewat ? [ambang] : []), tujuan], { a, hilang: true, durasi: a.durasi });
           break;
         }
         case "terbang": {
@@ -343,7 +489,8 @@ export class Perencana {
           const lantai = a.ke === undefined ? k.pos[1] - (k.terbang ? k.tinggiTerbang : 0) : t[1];
           k.tinggiTerbang = a.tinggi ?? info.melayang ?? 1.5;
           k.terbang = true;
-          selesai = this.gerakKe(id, f, [[t[0], lantai + k.tinggiTerbang, t[2]]], { a, jenis: "terbang", durasi: a.durasi });
+          const atas = this.bebaskan(id, [t[0], lantai + k.tinggiTerbang, t[2]], { jepit: Array.isArray(a.ke) });
+          selesai = this.gerakKe(id, f, [atas], { a, jenis: "terbang", durasi: a.durasi });
           break;
         }
         case "mendarat": {
@@ -354,8 +501,9 @@ export class Perencana {
           break;
         }
         case "lompat": {
-          const t = this.posSasaran(a.ke, id) ?? [...k.pos] as V3;
+          let t = this.posSasaran(a.ke, id) ?? [...k.pos] as V3;
           if (k.terbang) t[1] = k.pos[1];
+          if (a.ke !== undefined) t = this.bebaskan(id, t, { jepit: Array.isArray(a.ke), kecuali: typeof a.ke === "string" && this.kini[a.ke] ? a.ke : undefined });
           selesai = this.gerakKe(id, f, [t], { a, jenis: "lompat", tinggiLompat: a.tinggi ?? Math.max(0.25, info.tinggi * 0.45), durasi: a.durasi ?? (jarak2(k.pos, t) > 0.6 ? 0.9 : 0.7) });
           break;
         }
@@ -416,13 +564,18 @@ export class Perencana {
           // sasaran raihan
           let raih: V3 | null;
           if (a.jenis === "beri") raih = this.posSasaran(a.ke, id);
-          else if (a.jenis === "taruh") raih = this.posSasaran(a.ke, id) ?? [k.pos[0] + Math.sin(k.yaw) * 0.55, k.pos[1], k.pos[2] + Math.cos(k.yaw) * 0.55];
+          else if (a.jenis === "taruh") {
+            raih = this.posSasaran(a.ke, id) ?? [k.pos[0] + Math.sin(k.yaw) * 0.55, k.pos[1], k.pos[2] + Math.cos(k.yaw) * 0.55];
+            // ditaruh "ke" titik/tempat: di atas meja/bangku terdekat bila ada, bukan di lantai tempat robot berdiri
+            if (raih && !(typeof a.ke === "string" && (this.prop[a.ke] || this.kini[a.ke]))) raih = this.letakkan(raih, true);
+          }
           else raih = [...this.prop[pid].pos] as V3;
           if (!raih) { this.r.catatan.push(`${id} ${a.jenis}: sasaran "${String(a.ke)}" tidak dikenal`); break; }
           // terlalu jauh: dekati dulu
           const jauh = a.jenis === "beri" && typeof a.ke === "string" && this.kini[a.ke] ? info.radius + cariRobot(a.ke).radius + 0.25 : this.jangkauan(id);
+          const keRobot = a.jenis === "beri" && typeof a.ke === "string" && this.kini[a.ke] ? a.ke : undefined;
           const dekat = this.titikDekat(id, raih, jauh);
-          if (dekat) f = this.gerakKe(id, f, [dekat], { a: undefined });
+          if (dekat) f = this.gerakKe(id, f, [this.bebaskan(id, dekat, { kecuali: keRobot })], { a: undefined, kecuali: keRobot });
           const lama = Math.max(2, fr(a.durasi ?? (a.jenis === "pencet" ? 0.8 : 1.0)));
           const tengah = f + Math.round(lama * 0.5);
           this.r.gestur.push({ robot: id, jenis: "raih", f0: f, f1: f + lama, ke: a.jenis === "beri" && typeof a.ke === "string" && this.kini[a.ke] ? a.ke : raih });

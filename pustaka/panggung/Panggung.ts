@@ -156,7 +156,7 @@ export const buatPanggung = (o: { dunia: Dunia; kamera: Kamera; a: number; kuali
           lampu.push({ pos: [_v.x, _v.y, _v.z], warna: b.lampu.warna, kuat: b.lampu.kuat * s.nyala, jarak: b.lampu.jarak, redup: b.lampu.redup });
         }
       }
-      set.perbarui?.(t, cam);
+      set.perbarui?.(t, cam, { pintu: o.dunia.pintu(c, f) });
       hujan?.perbarui(t, fokus, cahaya.hujan);
       const kilat = o.dunia.kilat(c, f);
       ling.terapkan(cahaya, depanDeg, scene, fokus, cam.position, kilat, lampu);

@@ -15,6 +15,8 @@ export type Opening = {
   sill?: number;
   /** lit from inside (night exteriors) */
   lit?: boolean;
+  /** door: frame only; the set builds the leaf itself with daunPintu() so it can swing per frame */
+  animasi?: boolean;
 };
 export type RoomOpts = {
   w: number; d: number; h?: number;
@@ -75,11 +77,29 @@ export const doorIn = (b: Batch, c: V3, w: number, h: number, ry: number, color 
   boxC(b, P(-w / 2 - s / 2, h / 2), [s, h + s, 0.16], fm, ry); boxC(b, P(w / 2 + s / 2, h / 2), [s, h + s, 0.16], fm, ry);
   boxC(b, P(0, h + s / 2), [w + 2 * s, s, 0.16], fm, ry);
   if (lit) quad(b, P(0, h / 2, -0.1), w, h, glow("#ffd890", 1.4), ry);
+  // open < 0: kusen saja; daun pintu dibangun terpisah oleh set (pintu beranimasi, lihat daunPintu)
+  if (open < 0) return;
   const a = open * 1.3, hx = -w / 2;
   const pc = P(hx + (w / 2) * Math.cos(a), h / 2, -(w / 2) * Math.sin(a));
   boxC(b, pc, [w, h, 0.05], col(color), ry + a);
   const kn = P(hx + (w - 0.1) * Math.cos(a), 0.95, -(w - 0.1) * Math.sin(a) + 0.04);
   boxC(b, kn, [0.04, 0.04, 0.06], col("#e8c45a"), ry + a);
+};
+
+/** daun pintu yang bisa berayun: engsel di sisi kiri ambang `c` (alas, tengah), membuka ke arah -z lokal.
+ *  `atur(buka)` 0..1 diputar per frame oleh set (murni dari keadaan dunia). */
+export const daunPintu = (parent: THREE.Object3D, c: V3, w: number, h: number, ry: number, color = "#7a4a2a") => {
+  const engsel = new THREE.Group();
+  const hx = -w / 2;
+  engsel.position.set(c[0] + hx * Math.cos(ry), c[1], c[2] - hx * Math.sin(ry));
+  const b = new Batch();
+  boxC(b, [w / 2, h / 2, 0], [w, h, 0.05], col(color), 0);
+  boxC(b, [w - 0.1, 0.95, 0.04], [0.04, 0.04, 0.06], col("#e8c45a"), 0);
+  boxC(b, [w - 0.1, 0.95, -0.04], [0.04, 0.04, 0.06], col("#e8c45a"), 0);
+  b.build(engsel);
+  engsel.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  parent.add(engsel);
+  return { atur: (buka: number) => { engsel.rotation.y = ry + Math.max(0, Math.min(1, buka)) * 1.3; } };
 };
 
 /** a group whose meshes hide when the camera is OUTSIDE its plane ("dollhouse" walls: side angles see in) */
@@ -106,9 +126,30 @@ export const room = (b: Batch, o: RoomOpts, root?: THREE.Object3D) => {
   if (o.ceiling !== null) box(bw?.top ?? b, [x0 - 0.2, h, zb - 0.2], [x1 + 0.2, h + 0.1, zf - 0.6], o.ceiling ?? tex("ceiling", ceilingTex, 1.2));
   // skirting + wainscot
   const sk = col(o.skirting ?? "#6b4426"), wn = o.wainscot, wh = o.wainscotH ?? 0.9;
-  if (walls.includes("back")) { const t = bw?.back ?? b; box(t, [x0, 0, zb], [x1, 0.1, zb + 0.02], sk); if (wn) box(t, [x0, 0, zb], [x1, wh, zb + 0.015], wn); }
-  if (walls.includes("left")) { const t = bw?.left ?? b; box(t, [x0, 0, zb], [x0 + 0.02, 0.1, zf], sk); if (wn) box(t, [x0, 0, zb], [x0 + 0.015, wh, zf], wn); }
-  if (walls.includes("right")) { const t = bw?.right ?? b; box(t, [x1 - 0.02, 0, zb], [x1, 0.1, zf], sk); if (wn) box(t, [x1 - 0.015, 0, zb], [x1, wh, zf], wn); }
+  // potongan sepanjang dinding [a0, a1] yang tidak menutup lubang setinggi pita (pintu memotong plint & panel bawah)
+  const ruas = (wn2: WallName, a0: number, a1: number, atas: number) => {
+    const lubang = holes(wn2).filter((q) => q.y0 < atas).map((q) => [q.c - q.w / 2, q.c + q.w / 2]).sort((p1, p2) => p1[0] - p2[0]);
+    const hasil: [number, number][] = [];
+    let a = a0;
+    for (const [l0, l1] of lubang) { if (l0 > a) hasil.push([a, Math.min(l0, a1)]); a = Math.max(a, l1); }
+    if (a < a1) hasil.push([a, a1]);
+    return hasil;
+  };
+  if (walls.includes("back")) {
+    const t = bw?.back ?? b;
+    for (const [u0, u1] of ruas("back", x0, x1, 0.1)) box(t, [u0, 0, zb], [u1, 0.1, zb + 0.02], sk);
+    if (wn) for (const [u0, u1] of ruas("back", x0, x1, wh)) box(t, [u0, 0, zb], [u1, wh, zb + 0.015], wn);
+  }
+  if (walls.includes("left")) {
+    const t = bw?.left ?? b;
+    for (const [u0, u1] of ruas("left", zb, zf, 0.1)) box(t, [x0, 0, u0], [x0 + 0.02, 0.1, u1], sk);
+    if (wn) for (const [u0, u1] of ruas("left", zb, zf, wh)) box(t, [x0, 0, u0], [x0 + 0.015, wh, u1], wn);
+  }
+  if (walls.includes("right")) {
+    const t = bw?.right ?? b;
+    for (const [u0, u1] of ruas("right", zb, zf, 0.1)) box(t, [x1 - 0.02, 0, u0], [x1, 0.1, u1], sk);
+    if (wn) for (const [u0, u1] of ruas("right", zb, zf, wh)) box(t, [x1 - 0.015, 0, u0], [x1, wh, u1], wn);
+  }
   // openings: frames, glass, doors
   for (const op of ops) {
     const y0 = op.sill ?? (op.kind === "window" ? 0.85 : 0);
@@ -116,7 +157,7 @@ export const room = (b: Batch, o: RoomOpts, root?: THREE.Object3D) => {
     const ry = op.wall === "back" ? 0 : op.wall === "left" ? Math.PI / 2 : -Math.PI / 2;
     const wb =bw ? (op.wall === "back" ? bw.back : op.wall === "left" ? bw.left : bw.right) : b;
     if (op.kind === "window") windowIn(wb, c, op.w, op.h, ry, o.frame, op.lit);
-    else if (op.kind === "door") doorIn(wb, [c[0], 0, c[2]], op.w, op.h, ry, "#7a4a2a", 0, op.lit);
+    else if (op.kind === "door") doorIn(wb, [c[0], 0, c[2]], op.w, op.h, ry, "#7a4a2a", op.animasi ? -1 : 0, op.lit);
   }
   if (root && bw) {
     cullGroup(root, bw.back, [0, 0, 1], [0, 0, zb - T]);

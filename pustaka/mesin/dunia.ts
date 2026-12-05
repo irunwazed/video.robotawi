@@ -454,6 +454,27 @@ export class Dunia {
     return v;
   }
 
+  /** bukaan pintu latar (0 tertutup .. 1 terbuka): membuka saat robot tampak mendekati ambang,
+   *  menutup pelan ±0,5 dtk sesudah robot terakhir menjauh (murni dari frame) */
+  pintu(c: KonteksAdegan, f: number) {
+    const p = c.r.latar?.pintu;
+    if (!p) return 0;
+    const mentah = (ff: number) => {
+      let v = 0;
+      for (const id of Object.keys(c.r.awal)) {
+        const g = this.gerak(c, id, ff);
+        if (!g.tampak) continue;
+        const d = Math.hypot(g.pos[0] - p.pos[0], g.pos[2] - p.pos[1]);
+        v = Math.max(v, jepit((2.6 - d) / 1.0));
+      }
+      return v;
+    };
+    // tahan dan tutup pelan: maksimum berbobot dari 16 frame terakhir
+    let v = 0;
+    for (let k = 0; k < 16; k += 2) v = Math.max(v, mentah(f - k) * (1 - k / 16));
+    return v * v * (3 - 2 * v);
+  }
+
   /** semua robot yang ada di adegan (termasuk yang belum tampak) */
   semuaRobot(c: KonteksAdegan, f: number) {
     return Object.keys(c.r.awal).map((id) => this.robot(c, id, f));

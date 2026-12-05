@@ -32,8 +32,11 @@
       "properti": [
         {
           "id": "sel-baterai",
-          "di": "meja-baca",
-          "y": 0.78,
+          "di": [
+            0.2,
+            -0.72
+          ],
+          "y": 0.66,
           "nyala": true
         }
       ],
@@ -276,17 +279,20 @@
       "properti": [
         {
           "id": "sel-baterai",
-          "di": "meja-baca",
-          "y": 0.78,
+          "di": [
+            0.2,
+            -0.72
+          ],
+          "y": 0.66,
           "nyala": true
         },
         {
           "id": "baut",
           "di": [
             0.5,
-            0.1
+            -0.72
           ],
-          "y": 0.78
+          "y": 0.66
         }
       ],
       "baris": [
@@ -963,36 +969,36 @@
           "jenis": "cangkir",
           "di": [
             -2,
-            -2.15
+            -3.0
           ],
-          "y": 0.45
+          "y": 0.38
         },
         {
           "id": "cangkir-2",
           "jenis": "cangkir",
           "di": [
             -1.7,
-            -2.15
+            -3.0
           ],
-          "y": 0.45
+          "y": 0.38
         },
         {
           "id": "cangkir-3",
           "jenis": "cangkir",
           "di": [
             -1.4,
-            -2.15
+            -3.0
           ],
-          "y": 0.45
+          "y": 0.38
         },
         {
           "id": "cangkir-4",
           "jenis": "cangkir",
           "di": [
             -1.1,
-            -2.15
+            -3.0
           ],
-          "y": 0.45
+          "y": 0.38
         },
         {
           "id": "penyiram",
@@ -1000,8 +1006,11 @@
         },
         {
           "id": "kunci-inggris",
-          "di": "bengkel",
-          "y": 0.8
+          "di": [
+            6.05,
+            -1.1
+          ],
+          "y": 0.99
         }
       ],
       "baris": [

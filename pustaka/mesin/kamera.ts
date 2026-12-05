@@ -77,7 +77,11 @@ export class Kamera {
       const k = this.dunia.robot(c, id, f);
       const u = ukuranRobot(k);
       const info = adaRobot(id) ? cariRobot(id) : null;
-      return { base: [k.pos[0], u.bawah, k.pos[2]], mata: u.mata, atas: u.atas, bawah: u.bawah, yaw: k.yaw, wajah: info?.ukuranWajah[1] ?? 0.2, tebal: (info?.radius ?? 0.3) * 0.7, lebar: info?.radius ?? 0.3, terbang: info?.gerak === "terbang", robot: true };
+      // robot yang sedang masuk/keluar layar (di luar batas, mis. di balik pintu) tidak dikejar kamera:
+      // sasaran dijepit ke tepi batas, jadi kamera tetap di dalam ruangan/set dan tidak menembus dinding
+      const bt = c.r.latar?.batas;
+      const bx = bt ? jepit(k.pos[0], bt[0], bt[2]) : k.pos[0], bz = bt ? jepit(k.pos[2], bt[1], bt[3]) : k.pos[2];
+      return { base: [bx, u.bawah, bz], mata: u.mata, atas: u.atas, bawah: u.bawah, yaw: k.yaw, wajah: info?.ukuranWajah[1] ?? 0.2, tebal: (info?.radius ?? 0.3) * 0.7, lebar: info?.radius ?? 0.3, terbang: info?.gerak === "terbang", robot: true };
     }
     const prop = this.dunia.properti(c, f).find((p) => p.id === id);
     if (prop) {
@@ -301,16 +305,42 @@ export class Kamera {
           az = depan + sisi * rad(sh.preset === "estab" || sh.preset === "drone" ? 18 : 12);
       }
     }
+    // subjek lewat pintu (masuk/keluar): kamera di dalam ruangan menghadap pintu, supaya pintu terlihat membuka
+    // dan kamera tidak menyusur dinding dari samping
+    const pintu = c.r.latar?.pintu, bt = c.r.latar?.batas;
+    if (pintu && bt && sh.sudutTetap === undefined && c.r.awal[sh.on[0]] && sh.preset !== "twoShot" && sh.preset !== "ots") {
+      const dekat = [0.02, 0.2, 0.4, 0.6, 0.8, 0.98].map((u) => Math.round(sh.f0 + (sh.f1 - sh.f0) * u)).some((fu) => {
+        const g = this.dunia.gerak(c, sh.on[0], fu);
+        return g.tampak && Math.hypot(g.pos[0] - pintu.pos[0], g.pos[2] - pintu.pos[1]) < 2.2;
+      });
+      if (dekat) {
+        const nx = jepit(pintu.pos[0], bt[0], bt[2]) - pintu.pos[0], nz = jepit(pintu.pos[1], bt[1], bt[3]) - pintu.pos[1];
+        const normal = Math.atan2(nx, nz);
+        az = Math.atan2(Math.sin(normal) * 0.75 + Math.sin(depan) * 0.25, Math.cos(normal) * 0.75 + Math.cos(depan) * 0.25);
+      }
+    }
     az = jepitAz(az);
     // hindari halangan (latar dan robot lain): coba geser ±20°, ±40°, ±60°
     const kecuali = [...sh.on, ...(sh.preset === "ots" && sh.ke ? [sh.ke] : [])];
-    const uji = [sh.f0 + 1, Math.round((sh.f0 + sh.f1) / 2)];
-    const coba = [0, 20, -20, 40, -40, 60, -60].map((d) => jepitAz(az + rad(d)));
+    // follow: kamera bergerak sepanjang shot, jadi uji juga ujung-ujungnya (robot yang berjalan ke pintu/dinding)
+    const uji = sh.preset === "follow" ? [0.02, 0.35, 0.65, 0.95].map((u) => Math.round(sh.f0 + (sh.f1 - sh.f0) * u)) : [sh.f0 + 1, Math.round((sh.f0 + sh.f1) / 2)];
+    const coba = [0, 20, -20, 40, -40, 60, -60, 80, -80, 100, -100].map((d) => jepitAz(az + rad(d)));
+    // nilai tiap sudut (kecil = baik): garis pandang tertutup benda = 100, kamera menempel/di balik dinding
+    // (harus dijepit > 0,35 m) = 10 per meter, robot lain di latar depan = 1. Sudut pertama bernilai 0 langsung dipakai.
+    let terbaik = az, nilaiMin = Infinity;
     for (const z of coba) {
       sh.az = z;
-      if (uji.every((fu) => !this.terhalang(c, this.poseDasar(c, sh, fu), fu, kecuali, TUNGGAL.has(sh.preset) ? 0.95 : 0.5))) return;
+      let nilai = 0;
+      for (const fu of uji) {
+        const p = this.poseDasar(c, sh, fu);
+        const h = this.terhalang(c, p, fu, kecuali, TUNGGAL.has(sh.preset) ? 0.95 : 0.5);
+        const j = p.dijepit ?? 0;
+        nilai = Math.max(nilai, (h === 2 ? 100 : h === 1 ? 1 : 0) + (j > 0.35 ? 10 * j : 0));
+      }
+      if (nilai === 0) return;
+      if (nilai < nilaiMin) { nilaiMin = nilai; terbaik = z; }
     }
-    sh.az = az;
+    sh.az = terbaik;
   }
 
   /** kotak robot lain yang tampak (bukan subjek shot) */
@@ -328,11 +358,12 @@ export class Kamera {
 
   /** garis pandang tertutup (latar/robot), atau robot lain di latar depan masuk bingkai
    *  (lebih dekat ke kamera dari `batasDepan` × jarak subjek; shot kelompok hanya menolak yang sangat dekat) */
-  private terhalang(c: KonteksAdegan, p: PoseKamera, f: number, kecuali: string[], batasDepan: number) {
+  private terhalang(c: KonteksAdegan, p: PoseKamera, f: number, kecuali: string[], batasDepan: number): 0 | 1 | 2 {
     const dari = p.pos, ke = p.look;
     const robot = this.kotakRobot(c, f, kecuali);
     const jarakSubjek = Math.hypot(ke[0] - dari[0], ke[1] - dari[1], ke[2] - dari[2]);
     const tv = Math.tan(rad(p.fov) / 2);
+    let depan: 0 | 1 = 0;
     for (const h of robot) {
       const pusat: V3 = [(h.min[0] + h.max[0]) / 2, (h.min[1] + h.max[1]) / 2, (h.min[2] + h.max[2]) / 2];
       const jarak = Math.hypot(pusat[0] - dari[0], pusat[1] - dari[1], pusat[2] - dari[2]);
@@ -340,17 +371,17 @@ export class Kamera {
       const b = diBingkai(p, pusat, this.aspek);
       if (!b.dalam) continue;
       const ex = (h.max[0] - h.min[0]) / 2 / (jarak * tv * this.aspek), ey = (h.max[1] - h.min[1]) / 2 / (jarak * tv);
-      if (Math.abs(b.x) - ex < 0.97 && Math.abs(b.y) - ey < 0.97) return true;
+      if (Math.abs(b.x) - ex < 0.97 && Math.abs(b.y) - ey < 0.97) { depan = 1; break; }
     }
     for (const h of [...(c.r.latar?.penghalang ?? []), ...robot]) {
       // uji beberapa titik di sepanjang garis pandang (tidak termasuk ujung subjek)
       for (let i = 1; i < 12; i++) {
         const t = i / 12 * 0.9;
         const x = dari[0] + (ke[0] - dari[0]) * t, y = dari[1] + (ke[1] - dari[1]) * t, z = dari[2] + (ke[2] - dari[2]) * t;
-        if (x > h.min[0] && x < h.max[0] && y > h.min[1] && y < h.max[1] && z > h.min[2] && z < h.max[2]) return true;
+        if (x > h.min[0] && x < h.max[0] && y > h.min[1] && y < h.max[1] && z > h.min[2] && z < h.max[2]) return 2;
       }
     }
-    return false;
+    return depan;
   }
 
   /** jarak supaya lebar `setengah` (m) muat di bingkai horizontal */
@@ -370,9 +401,10 @@ export class Kamera {
     const A = subj[0];
     const h = Math.max(0.3, A.atas - A.bawah);
     const keluar = (look: V3, d: number, camY: number): PoseKamera => {
-      let pos: V3 = [look[0] + Math.sin(sh.az) * d, camY, look[2] + Math.cos(sh.az) * d];
-      pos = this.amankan(c, pos);
-      return { pos, look, fov, roll: 0, dof: 0, focus: A.titik ?? [A.base[0], A.mata, A.base[2]] };
+      const mentah: V3 = [look[0] + Math.sin(sh.az) * d, camY, look[2] + Math.cos(sh.az) * d];
+      const pos = this.amankan(c, mentah);
+      const dijepit = Math.hypot(pos[0] - mentah[0], pos[2] - mentah[2]);
+      return { pos, look, fov, roll: 0, dof: 0, focus: A.titik ?? [A.base[0], A.mata, A.base[2]], dijepit };
     };
     const kelompok = () => {
       const cx = subj.reduce((s, x) => s + x.base[0], 0) / subj.length, cz = subj.reduce((s, x) => s + x.base[2], 0) / subj.length;

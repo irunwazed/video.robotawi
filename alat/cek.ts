@@ -9,6 +9,7 @@ import { adaProperti } from "../pustaka/properti";
 import { DAFTAR_EKSPRESI, DAFTAR_SIMBOL } from "../pustaka/mesin/led";
 import { hitungJadwal, kunciBaris } from "../pustaka/mesin/jadwal";
 import { Dunia } from "../pustaka/mesin/dunia";
+import { periksaTabrakan } from "../pustaka/mesin/tabrak";
 import {
   DAFTAR_AKSI, DAFTAR_CUACA, DAFTAR_PRESET, DAFTAR_WAKTU, FPS,
   type Aksi, type DataSuara, type DataVideo, type Kamera, type Titik,
@@ -197,6 +198,8 @@ if (!salah.length) {
     const dunia = new Dunia(data, j, suaraEn);
     data.adegan.forEach((_, a) => {
       for (const c of new Set(dunia.konteks(a).r.catatan)) saran.push(`adegan[${a}] mesin: ${c}`);
+      // tembusan nyata per frame (robot–robot, robot–benda/dinding, keluar batas): wajib dibereskan
+      for (const t of periksaTabrakan(dunia, a)) salah.push(`adegan[${a}] tabrakan ${t}`);
     });
   } catch (e) {
     salah.push(`mesin gagal menghitung jadwal: ${(e as Error).message}`);

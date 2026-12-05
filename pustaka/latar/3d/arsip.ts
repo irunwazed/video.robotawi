@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { Batch, NOINK, box, boxC, col, cyl, flat, glass, glow, lam, lathe, quad, rod, sphere, tex, type V3 } from "../../panggung/bahan";
 import { ctex, planksHD } from "../../panggung/kit/core/paint";
 import { wallTex, woodPanelTex } from "../../panggung/kit/sets/textures";
-import { room } from "../../panggung/kit/sets/arch";
+import { daunPintu, room } from "../../panggung/kit/sets/arch";
 import { chair, lamp, rug, shelf, wallClock } from "../../panggung/kit/sets/furniture";
 import { tree } from "../../panggung/kit/sets/nature";
 import { sign } from "../../panggung/kit/sets/outdoor";
@@ -164,13 +164,16 @@ daftarSet("arsip", (o: OpsiSet): Set3D => {
     wainscot: tex("arsip-panel", () => woodPanelTex("#7a5236"), 1),
     wainscotH: 1.1,
     openings: [
-      { wall: "right", kind: "door", at: 0.6, w: 1.4, h: 2.6 },
+      { wall: "right", kind: "door", at: 0.6, w: 1.4, h: 2.6, animasi: true },
       { wall: "left", kind: "window", at: 1.6, w: 1.6, h: 2.2, sill: 1.1 },
       { wall: "right", kind: "window", at: -2.6, w: 1.6, h: 2.2, sill: 1.1 },
     ],
     skirting: KAYU_TUA,
     frame: "#e8e0cc",
   }, root);
+  // daun pintu kanan berayun keluar saat robot lewat (bukaan dari dunia.pintu); ikut culling dinding kanan
+  const pintu = daunPintu(grupCull(root, [-1, 0, 0], [X1 + 0.12, 0, 0]), [X1 + 0.06, 0, 0.6], 1.4, 2.6, -Math.PI / 2);
+  pintu.atur(0);
 
   // ---- langit-langit sendiri (dengan lubang jendela atap), ikut culling rumah boneka ----
   const atap = new Batch();
@@ -359,7 +362,8 @@ daftarSet("arsip", (o: OpsiSet): Set3D => {
   return {
     root,
     lampu,
-    perbarui: (t, kamera) => {
+    perbarui: (t, kamera, keadaan) => {
+      pintu.atur(keadaan?.pintu ?? 0);
       cullRumahBoneka(root, kamera);
       aturDebu(t);
     },

@@ -84,7 +84,7 @@ Waktu bawaan siang. Batas jalan [x -8..8, z -3..3.6]. Sudut kamera aman -75°..7
 | `luar-kanan` | [11.5, 1.2] | — | (luar layar) di luar layar, kanan |
 | `luar-kiri` | [-11.5, 1] | — | (luar layar) di luar layar, kiri |
 
-Halangan: bus tua, meja bengkel, bedeng kebun, bangku.
+Halangan: bus tua, meja bengkel, bedeng kebun, bangku, tiang atap, tiang atap, tiang atap, tiang rambu halte, tiang papan jadwal, tiang papan jadwal, tumpukan ban, tiang colokan, pilar gerbang, pilar gerbang, pagar kanan, pagar kanan, pagar kiri, pagar kiri.
 
 ### `jalan-kota` — City Street
 
@@ -104,7 +104,7 @@ Waktu bawaan siang. Batas jalan [x -10..10, z -6..4]. Sudut kamera aman -70°..7
 | `luar-kiri` | [-13.5, 0.4] | — | (luar layar) di luar layar, kiri |
 | `luar-jauh` | [-6.6, -16] | — | (luar layar) jauh di ujung gang (belakang) |
 
-Halangan: mobil berkarat, halte, deret toko kiri, deret toko kanan.
+Halangan: mobil berkarat, halte, deret toko kiri, deret toko kanan, tiang lampu lalu lintas, tiang lampu lalu lintas, lampu jalan, lampu jalan, hidran, tiang rambu halte, pagar depan kiri, pagar depan kanan, dinding gang, dinding gang, tong sampah gang, peti gang.
 
 ### `arsip` — The Archive
 
@@ -124,7 +124,7 @@ Waktu bawaan siang, interior. Batas jalan [x -6.2..6.2, z -5..2.4]. Sudut kamera
 | `pintu` | [5.8, 0.6] | -90 | pintu masuk (dinding kanan) |
 | `luar-pintu` | [9, 0.6] | — | (luar layar) di luar pintu (luar layar) |
 
-Halangan: meja baca, rak c, rak d, tangga.
+Halangan: meja baca, rak c, rak d, tangga, dinding belakang, dinding kiri, dinding kanan, dinding kanan, rak belakang kiri, rak belakang kanan, lemari katalog, pilar balkon, pilar balkon, pilar balkon, kursi, kursi, kursi baca, lampu berdiri, semak.
 
 ## Properti
 

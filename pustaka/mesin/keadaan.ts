@@ -91,7 +91,9 @@ export type KeadaanProperti = {
   skala: number;
 };
 
-export type PoseKamera = { pos: V3; look: V3; fov: number; roll: number; dof: number; focus: V3 };
+export type PoseKamera = { pos: V3; look: V3; fov: number; roll: number; dof: number; focus: V3;
+  /** seberapa jauh (m) posisi kamera digeser masuk ke kameraAman (besar = sudut ini sebenarnya di luar set/di balik dinding) */
+  dijepit?: number };
 
 export type KeadaanDunia = {
   adegan: number;
